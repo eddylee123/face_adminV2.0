@@ -304,10 +304,10 @@ return [
     //消费机SqlServer
     'srv_kwwsys' => [
         'type'    =>   'sqlsrv',
-        'hostname'    =>   '10.254.30.35',
-        'database'    =>   'kwwsys',
-        'username'    =>   'KwwHRLWZ',
-        'password'     =>   'Abc@123456',
+        'hostname'    =>   '10.254.30.42',
+        'database'    =>   'KwwSys',
+        'username'    =>   'KwwSeach',
+        'password'     =>   'Auto@123456',
         'hostport'    =>   '10212 ',
     ],
     //42消费机SqlServer
