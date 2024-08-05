@@ -485,7 +485,14 @@ function logs_write($str , $line=__LINE__, $filename='bigdata'){
     unset($file);
 }
 
-
+/**
+ * 日志记录
+ * @param $str
+ * @param string $filename
+ * @param int $line
+ * @return string
+ * DateTime: 2024-08-05 10:36
+ */
 function logger($str, $filename='', $line=__LINE__){
     if (empty($str)) {
         return '';
