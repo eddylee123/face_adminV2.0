@@ -911,6 +911,7 @@ function curl_request($url, $method = '', $data = '', $header = [], $json=true)
         curl_setopt($action, CURLOPT_HTTPHEADER, $httpHeader);
     }
     $result = curl_exec($action);
+    logger($result);
     curl_close($action);
 
     return $result;
