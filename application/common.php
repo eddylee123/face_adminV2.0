@@ -486,7 +486,7 @@ function logs_write($str , $line=__LINE__, $filename='bigdata'){
 }
 
 
-function replace_write($str , $filename='bigdata'){
+function logger($str, $filename='', $line=__LINE__){
     if (empty($str)) {
         return '';
     }
@@ -501,21 +501,11 @@ function replace_write($str , $filename='bigdata'){
     else{
         $str1 = $str;
     }
-    $dir = '/pro/log/'.date('Ym').'/';
+    $dir = ROOT_PATH.'/runtime/logger/'.date('Ym').'/';
     is_dir($dir) OR mkdir($dir, 0777, true);
-    $file = fopen( $dir. $filename .'.sql', 'w+'); // a模式就是一种追加模式，如果是w模式则会删除之前的内容再添加
-    //fwrite($file, date('H:i:s'). ' '. $str1 . ",line$line\r\n");
+    $file = fopen( $dir. $filename . date('d') .'.log', 'a+'); // a模式就是一种追加模式，如果是w模式则会删除之前的内容再添加
+//    fwrite($file, date('H:i:s'). ' '. $str1 . ",line$line\r\n");
     fwrite($file, $str1 . "\r\n");
-    fclose($file);
-    unset($file);
-}
-
-function clear_write($filename='bigdata'){
-    $dir = '/pro/log/'.date('Ym').'/';
-    is_dir($dir) OR mkdir($dir, 0777, true);
-    $file = fopen( $dir. $filename . date('d') .'.log', 'w+'); // a模式就是一种追加模式，如果是w模式则会删除之前的内容再添加
-    //fwrite($file, date('H:i:s'). ' '. $str1 . ",line$line\r\n");
-    fwrite($file, '');
     fclose($file);
     unset($file);
 }
@@ -893,6 +883,7 @@ function is_id_number($idNumber) {
 
 function curl_request($url, $method = '', $data = '', $header = [], $json=true)
 {
+    logger($data);
     $data_string = json_encode($data);
 
     $action = curl_init();
