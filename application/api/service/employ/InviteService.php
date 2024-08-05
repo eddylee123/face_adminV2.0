@@ -358,10 +358,11 @@ class InviteService extends BaseService
             $params['status'] = 4;
             $params['kq_date'] = date('Y-m-d');
 
+            $emp2 = $row['emp_id_2'];
             $result = $row->allowField(true)->save($params);
             if ($result !== false) {
                 //旧系统同步员工数据
-                $rs1 = $this->addOldEmp($row['emp_id_2']);
+                $rs1 = $this->addOldEmp($emp2);
                 return $idCard;
             } else {
                 app_exception($row->getError());
