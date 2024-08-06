@@ -142,7 +142,7 @@
         </div>
     </div>
     <div class="form-group">
-        <label class="control-label col-xs-12 col-sm-2">{:__('INTRO_SOURCE')}:</label>
+        <label class="control-label col-xs-12 col-sm-2"><span>*</span>{:__('INTRO_SOURCE')}:</label>
         <div class="col-xs-12 col-sm-3">
             {:Form::select('row[INTRO_SOURCE]', $intro_source)}
         </div>
@@ -319,6 +319,7 @@
                 'row[tel]': "required",
                 'row[army]': "required",
                 'row[shoe]': "required",
+                'row[INTRO_SOURCE]': "required",
             }
         });
 
