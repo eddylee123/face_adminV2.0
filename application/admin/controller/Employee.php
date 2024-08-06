@@ -365,7 +365,7 @@ class Employee extends Backend
         if (empty($row)) {
             $this->error('员工信息异常');
         }
-        $info = $this->empImgModel->where('emp_id_2', $emp2)->find();
+        $info = $this->empImgModel->where('emp_id_2', $emp2)->find();var_dump($info);exit();
         if (empty($info['img_url'])) {
             if (empty($img1)) {
                 $this->error('照片1不能为空');
