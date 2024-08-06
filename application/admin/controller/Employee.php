@@ -391,13 +391,11 @@ class Employee extends Backend
         }
         //更新照片
         if (!empty($info)) {
-            $data['update_id'] = $this->admin['id'];
             $rs  = $info->save($data);
         } else {
             $data['emp_id_2'] = $emp2;
-            $data['create_id'] = $this->admin['id'];
             $rs = $this->empImgModel->save($data);
-        }var_dump($rs);exit();
+        }
         if ($rs === false) {
             $this->error('上传失败');
         }
