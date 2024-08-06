@@ -213,7 +213,7 @@ class Employee extends Backend
 //                    if (!empty($zp)) {
 //                        $this->empImgModel->savezp($params['emp_id_2'], $zp);
 //                    }
-//                    $url = $this->request->baseFile().'/employee/photo?emp2='.$params['emp_id_2'];
+                    $url = $this->request->baseFile().'/employee/photo?emp2='.$params['emp_id_2'];
 //                    $arg = $this->roleStatusModel
 //                        ->getOperate($this->admin['org_id'],
 //                            'add',
@@ -222,7 +222,7 @@ class Employee extends Backend
 //                            $params['emp_source'],
 //                            ['emp_id_2'=>$params['emp_id_2']]
 //                        );
-                    $this->success('', null);
+                    $this->success('', null, ['url'=>$url, 'named'=>'拍照']);
                 } else {
                     $this->error($this->model->getError());
                 }
@@ -266,16 +266,16 @@ class Employee extends Backend
 //                        if (!empty($zp)) {
 //                            $this->empImgModel->savezp($row['emp_id_2'], $zp);
 //                        }
-//                        $url = $this->request->baseFile().'/employee/photo?emp2='.$row['emp_id_2'];
-                        $arg = $this->roleStatusModel
-                            ->getOperate($this->admin['org_id'],
-                                'edit',
-                                1,
-                                'photo',
-                                $row['emp_source'],
-                                $row
-                        );
-                        $this->success('', null, ['url'=>$arg['urls'], 'named'=>$arg['named']]);
+                        $url = $this->request->baseFile().'/employee/photo?emp2='.$row['emp_id_2'];
+//                        $arg = $this->roleStatusModel
+//                            ->getOperate($this->admin['org_id'],
+//                                'edit',
+//                                1,
+//                                'photo',
+//                                $row['emp_source'],
+//                                $row
+//                        );
+                        $this->success('', null, ['url'=>$url, 'named'=>'拍照']);
                     } else {
                         $this->error($row->getError());
                     }
