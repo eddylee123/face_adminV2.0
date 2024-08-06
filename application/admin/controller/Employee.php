@@ -395,7 +395,7 @@ class Employee extends Backend
         } else {
             $data['emp_id_2'] = $emp2;
             $rs = $this->empImgModel->save($data);
-        }
+        }var_dump($rs);exit();
         if ($rs === false) {
             $this->error('上传失败');
         }
