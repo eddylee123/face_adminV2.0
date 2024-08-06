@@ -88,6 +88,7 @@ class Employee extends Backend
         $this->view->assign("folkList", $this->model->getFolkList());
         $this->view->assign("statusList", $this->model->getStatusList());
         $this->view->assign("relation_list", $this->model->getRelationList());
+        $this->view->assign("intro_source", $this->model->introSource());
         $this->view->assign("statusListExam", $this->empExamModel->getStatusList());
         $this->view->assign("cs_level_list", $this->cs_list);
         $this->view->assign("kq_level_list", $this->kq_list);
