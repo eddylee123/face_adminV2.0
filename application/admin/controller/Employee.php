@@ -388,7 +388,7 @@ class Employee extends Backend
         $res = Kww::uploadFace($emp2, $row['emp_name'], $img1, $pType, $img2, $pType);
         if (!empty($res['errorMessage'])) {
             $this->error($res['errorMessage']);
-        }var_dump($data);exit();
+        }
         //更新照片
         if (!empty($info)) {
             $data['update_id'] = $this->admin['id'];
@@ -397,7 +397,7 @@ class Employee extends Backend
             $data['emp_id_2'] = $emp2;
             $data['create_id'] = $this->admin['id'];
             $rs = $this->empImgModel->save($data);
-        }
+        }var_dump($rs);exit();
         if ($rs === false) {
             $this->error('上传失败');
         }
