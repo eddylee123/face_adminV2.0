@@ -188,9 +188,9 @@ class   Employee extends Model
     public function introSource()
     {
         return [
-            'GOV' => '政府介绍',
-            'EMP' => '员工介绍',
             'OWN' => '自主报名',
+            'EMP' => '员工介绍',
+            'GOV' => '政府介绍',
         ];
     }
 
