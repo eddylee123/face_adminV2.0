@@ -214,15 +214,15 @@ class Employee extends Backend
 //                        $this->empImgModel->savezp($params['emp_id_2'], $zp);
 //                    }
 //                    $url = $this->request->baseFile().'/employee/photo?emp2='.$params['emp_id_2'];
-                    $arg = $this->roleStatusModel
-                        ->getOperate($this->admin['org_id'],
-                            'add',
-                            1,
-                            'photo',
-                            $params['emp_source'],
-                            ['emp_id_2'=>$params['emp_id_2']]
-                        );
-                    $this->success('', null, ['url'=>$arg['urls'], 'named'=>$arg['named']]);
+//                    $arg = $this->roleStatusModel
+//                        ->getOperate($this->admin['org_id'],
+//                            'add',
+//                            1,
+//                            'photo',
+//                            $params['emp_source'],
+//                            ['emp_id_2'=>$params['emp_id_2']]
+//                        );
+                    $this->success('', null);
                 } else {
                     $this->error($this->model->getError());
                 }
