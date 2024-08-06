@@ -141,9 +141,13 @@
         </div>
     </div>
     <div class="form-group">
-        <label class="control-label col-xs-12 col-sm-2">{:__('Urgency_relation')}:</label>
+        <label class="control-label col-xs-12 col-sm-2"><span>*</span>{:__('INTRO_SOURCE')}:</label>
         <div class="col-xs-12 col-sm-3">
-            {:Form::select('row[INTRO_SOURCE]', $intro_source, $row.INTRO_SOURCE)}
+            <select  id="c-intro_source" data-rule="required" class="form-control selectpicker" name="row[INTRO_SOURCE]">
+                {foreach name="intro_source" item="vo"}
+                <option value="{$key}" {in name="key" value="$row.INTRO_SOURCE"}selected{/in}>{$vo}</option>
+                {/foreach}
+            </select>
         </div>
         <label class="control-label col-xs-12 col-sm-2">{:__('Intro_name')}:</label>
         <div class="col-xs-12 col-sm-3">
