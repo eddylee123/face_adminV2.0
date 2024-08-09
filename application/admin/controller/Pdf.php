@@ -84,14 +84,14 @@ class Pdf extends Backend
         foreach ($list as &$v) {
             if(!empty($v['edu_exp'])) {
                 $edu_arr = json_decode($v['edu_exp'], true);
-                if (!empty(reset($edu_arr))) {
-                    $v['edu_exp_arr'] = $edu_arr;
+                if (!empty(end($edu_arr))) {
+                    $v['edu_exp_arr'] = [end($edu_arr)];
                 }
             }
             if(!empty($v['work_exp'])) {
                 $work_arr = json_decode($v['work_exp'], true);
-                if (!empty(reset($work_arr))) {
-                    $v['work_exp_arr'] = $work_arr;
+                if (!empty(end($work_arr))) {
+                    $v['work_exp_arr'] = [end($work_arr)];
                 }
             }
             if(!empty($v['family_member'])) {
