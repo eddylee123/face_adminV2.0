@@ -41,7 +41,7 @@ class Pdf extends Backend
         }
         if(!empty($row['work_exp'])) {
             $work_arr = json_decode($row['work_exp'], true);
-            if (!empty(reset($work_arr))) {
+            if (!empty(end($work_arr))) {
                 $work_exp_arr = end($work_arr);
             }
         }
