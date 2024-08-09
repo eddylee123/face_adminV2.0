@@ -35,14 +35,14 @@ class Pdf extends Backend
         $edu_exp_arr = $work_exp_arr = $family_member_arr = [];
         if(!empty($row['edu_exp'])) {
             $edu_arr = json_decode($row['edu_exp'], true);
-            if (!empty(reset($edu_arr))) {
-                $edu_exp_arr = $edu_arr;
+            if (!empty(end($edu_arr))) {
+                $edu_exp_arr = end($edu_arr);
             }
         }
         if(!empty($row['work_exp'])) {
             $work_arr = json_decode($row['work_exp'], true);
             if (!empty(reset($work_arr))) {
-                $work_exp_arr = $work_arr;
+                $work_exp_arr = end($work_arr);
             }
         }
         if(!empty($row['family_member'])) {
