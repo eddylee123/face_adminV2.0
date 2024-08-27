@@ -155,13 +155,24 @@
             </div>
         </div>
         <div class="form-group">
+            <label class="control-label col-xs-12 col-sm-2">{:__('INTRO_SOURCE')}:</label>
+            <div class="col-xs-12 col-sm-3">
+                <input id="c-intro_source" class="form-control" name="row[INTRO_SOURCE]" type="text" value="{$row.INTRO_SOURCE|htmlentities}" readonly>
+            </div>
             <label class="control-label col-xs-12 col-sm-2">{:__('Intro_name')}:</label>
             <div class="col-xs-12 col-sm-3">
                 <input id="c-intro_name" class="form-control" name="row[intro_name]" type="text" value="{$row.intro_name|htmlentities}" readonly>
             </div>
+
+        </div>
+        <div class="form-group">
             <label class="control-label col-xs-12 col-sm-2">{:__('Intro_emp_id')}:</label>
             <div class="col-xs-12 col-sm-3">
                 <input id="c-intro_emp_id" class="form-control" name="row[intro_emp_id]" type="text" value="{$row.intro_emp_id|htmlentities}" readonly>
+            </div>
+            <label class="control-label col-xs-12 col-sm-2">{:__('INTRO_REL')}:</label>
+            <div class="col-xs-12 col-sm-3">
+                <input id="c-intro_rel" class="form-control" name="row[INTRO_REL]" type="text" value="{$row.INTRO_REL|htmlentities}" readonly>
             </div>
         </div>
         <div class="form-group">
