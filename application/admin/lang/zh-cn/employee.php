@@ -66,4 +66,5 @@ return [
     'Fault'      => '记大过',
     'Auth_date'      => '权限过期时间',
     'INTRO_SOURCE'      => '招聘渠道',
+    'INTRO_REL'      => '介绍人关系',
 ];

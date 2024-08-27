@@ -160,6 +160,14 @@
         <div class="col-xs-12 col-sm-3">
             <input id="c-intro_emp_id" class="form-control" name="row[intro_emp_id]" type="text" value="">
         </div>
+        <label class="control-label col-xs-12 col-sm-2">{:__('INTRO_REL')}:</label>
+        <div class="col-xs-12 col-sm-3">
+            <select id="c-intro_rel" data-rule="required" class="form-control selectpicker" name="row[INTRO_REL]">
+                {foreach name="intro_rel" item="vo"}
+                <option value="{$key}" {in name="key" value=""}selected{/in}>{$vo}</option>
+                {/foreach}
+            </select>
+        </div>
     </div>
     <div class="form-group">
         <label class="control-label col-xs-12 col-sm-2">{:__('Remark')}:</label>
