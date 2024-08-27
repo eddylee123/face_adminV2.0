@@ -161,7 +161,7 @@
         </div>
         <label class="control-label col-xs-12 col-sm-2">{:__('INTRO_REL')}:</label>
         <div class="col-xs-12 col-sm-3">
-            <select  id="c-intro_rel" data-rule="required" class="form-control selectpicker" name="row[INTRO_REL]">
+            <select id="c-intro_rel" data-rule="required" class="form-control selectpicker" name="row[INTRO_REL]">
                 {foreach name="intro_rel" item="vo"}
                 <option value="{$key}" {in name="key" value="$row.INTRO_REL"}selected{/in}>{$vo}</option>
                 {/foreach}
