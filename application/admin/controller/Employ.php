@@ -281,7 +281,7 @@ class Employ extends Backend
         $sheet->setCellValue('Z1', '健康证结束日期');
         $sheet->setCellValue('AA1', '是否退伍');
         $sheet->setCellValue('AB1', '招聘渠道');
-        $sheet->setCellValue('AC1', '介绍人/单位:');
+        $sheet->setCellValue('AC1', '介绍人/单位');
         $sheet->setCellValue('AD1', '介绍人工号');
         $sheet->setCellValue('AE1', '介绍人关系');
 
