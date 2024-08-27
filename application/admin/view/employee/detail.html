@@ -157,7 +157,11 @@
         <div class="form-group">
             <label class="control-label col-xs-12 col-sm-2">{:__('INTRO_SOURCE')}:</label>
             <div class="col-xs-12 col-sm-3">
-                <input id="c-intro_source" class="form-control" name="row[INTRO_SOURCE]" type="text" value="{$row.INTRO_SOURCE|htmlentities}" readonly>
+                <select  id="c-intro_source" class="form-control selectpicker" name="row[INTRO_SOURCE]" disabled>
+                    {foreach name="intro_source" item="vo"}
+                    <option value="{$key}" {in name="key" value="$row.INTRO_SOURCE"}selected{/in}>{$vo}</option>
+                    {/foreach}
+                </select>
             </div>
             <label class="control-label col-xs-12 col-sm-2">{:__('Intro_name')}:</label>
             <div class="col-xs-12 col-sm-3">
