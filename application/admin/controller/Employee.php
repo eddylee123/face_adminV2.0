@@ -193,6 +193,8 @@ class Employee extends Backend
                 if (!in_array($rs['code'], [100, 200])) {
                     $this->error($rs['msg']);
                 }
+                //长期身份证设置失效日期
+                $params['id_validity'] == '长期' && $params['id_validity'] = '2099-01-01';
                 //生成临时工号
                 $params['emp_id_2'] = $this->model->getTempId($this->admin['org_id']);
                 $params['create_id'] = $this->admin['id'];
