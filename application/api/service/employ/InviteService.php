@@ -342,7 +342,7 @@ class InviteService extends BaseService
                     $params['emp_id'] = $this->empModel->getEmpLwg($row['org_id']);
                 }
             } else {
-                $params['emp_id'] = $this->empModel->getNewEmpId($row['org_id'], $row['emp_name'], $row['emp_source']);
+                $params['emp_id'] = $this->empModel->getNewEmpId($row['org_id'], $row['emp_id_2'], $row['emp_source']);
             }
             //开启所有权限
             $roleConf = ConfigService::instance()->levelList($row['org_id']);

@@ -634,7 +634,7 @@ class Employee extends Backend
                             $params['emp_id'] = $this->model->getEmpLwg($row['org_id']);
                         }
                     } else {
-                        $params['emp_id'] = $this->model->getNewEmpId($row['org_id'], $row['emp_name'], $row['emp_source']);
+                        $params['emp_id'] = $this->model->getNewEmpId($row['org_id'], $row['emp_id_2'], $row['emp_source']);
                     }
                     //开启所有权限
                     $params['cs_level'] = array_sum(array_keys($this->cs_list));
