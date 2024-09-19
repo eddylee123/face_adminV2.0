@@ -146,12 +146,10 @@ class Employee extends Backend
             list($where, $sort, $order, $offset, $limit) = $this->buildparams();
             $total = $this->model
                 ->where('status', 'egt' , 0)
-                ->where('status', '<>' , 21)
                 ->where($where)
                 ->count();
             $list = $this->model
                 ->where('status', 'egt' , 0)
-                ->where('status', '<>' , 21)
                 ->where($where)
                 ->order($sort, $order)
                 ->limit($offset, $limit)
