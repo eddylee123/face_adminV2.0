@@ -410,7 +410,7 @@ class Employee extends Backend
             }
         }
         //写入记录
-        AdminLog::record('人脸拍照', $data);
+//        AdminLog::record('人脸拍照', $data);
 
         //同步更新
         $this->model->where(['emp_id_2'=>$emp2])->update(['is_new'=>0]);
