@@ -325,22 +325,22 @@ class Employee extends Backend
         }
 
         $url = $named = '';
-        $emp_info = $this->model->where(['emp_id_2'=>$emp2])->find();
-        if ($emp_info['status'] == 1){
-            //判断劳务工
-            if ($emp_info['emp_source'] == '劳务工') {
-                $arg = $this->roleStatusModel
-                    ->getOperate($this->admin['org_id'],
-                        'photo',
-                        2,
-                        'roles',
-                        $emp_info['emp_source'],
-                        $emp_info
-                    );
-                $named = $arg['named'];
-                $url = $arg['urls'];
-            }
-        }
+//        $emp_info = $this->model->where(['emp_id_2'=>$emp2])->find();
+//        if ($emp_info['status'] == 1){
+//            //判断劳务工
+//            if ($emp_info['emp_source'] == '劳务工') {
+//                $arg = $this->roleStatusModel
+//                    ->getOperate($this->admin['org_id'],
+//                        'photo',
+//                        2,
+//                        'roles',
+//                        $emp_info['emp_source'],
+//                        $emp_info
+//                    );
+//                $named = $arg['named'];
+//                $url = $arg['urls'];
+//            }
+//        }
 
         $this->view->assign('url', $url);
         $this->view->assign('named', $named);
