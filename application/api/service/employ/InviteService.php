@@ -342,7 +342,13 @@ class InviteService extends BaseService
                 app_exception('数据不存在');
             }
             if (!in_array($row['status'], [2,3])){
-                app_exception('当前员工暂无法报道，请确认状态后再试~');
+                if ($row['status'] == 1) {
+                    app_exception('员工未拍照，无法报道');
+                } elseif ($row['status'] == 4) {
+                    app_exception('员工已报道，请勿重复操作');
+                } else {
+                    app_exception('员工状态异常,请联系管理员');
+                }
             }
 
             //初始化正式工
