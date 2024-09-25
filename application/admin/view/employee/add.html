@@ -112,9 +112,13 @@
         </div>
     </div>
     <div class="form-group">
-        <label class="control-label col-xs-12 col-sm-2">{:__('Position')}:</label>
+        <label class="control-label col-xs-12 col-sm-2"><span>*</span>{:__('Position')}:</label>
         <div class="col-xs-12 col-sm-3">
-            <input id="c-position" class="form-control" name="row[position]" type="text" value="">
+            <select  id="c-position" data-rule="required" class="form-control selectpicker" name="row[position]">
+                {foreach name="pos_list" item="vo"}
+                <option value="{$key}" {in name="key" value=""}selected{/in}>{$vo}</option>
+                {/foreach}
+            </select>
         </div>
         <label class="control-label col-xs-12 col-sm-2">{:__('transport')}:</label>
         <div class="col-xs-12 col-sm-3">
@@ -331,6 +335,7 @@
                 'row[tel]': "required",
                 'row[army]': "required",
                 'row[shoe]': "required",
+                'row[position]': "required",
                 'row[INTRO_SOURCE]': "required",
             }
         });

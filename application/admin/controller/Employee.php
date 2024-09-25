@@ -233,6 +233,10 @@ class Employee extends Backend
         }
 
         $this->view->assign('come_date', date('Y-m-d'));
+        $this->view->assign('pos_list', [
+            '煮发烤车间'=>'煮发烤车间',
+            '半成品车间'=>'半成品车间',
+        ]);
         return $this->view->fetch();
     }
 
