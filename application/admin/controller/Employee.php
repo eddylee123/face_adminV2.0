@@ -444,11 +444,11 @@ class Employee extends Backend
         }
         if ($this->request->isPost()) {
             $params = $this->request->post("row/a", [], 'strip_tags');
-            $role_remark = $this->request->post("role_remark", '');
-            $length = strlen($role_remark);
-            if ($length < 10 || $length > 255) {
-                $this->error('描述内容长度为10~255个字');
-            }
+//            $role_remark = $this->request->post("role_remark", '');
+//            $length = strlen($role_remark);
+//            if ($length < 10 || $length > 255) {
+//                $this->error('描述内容长度为10~255个字');
+//            }
             Arr::forget($params, ['emp_id_2','emp_name','id_card']);
             if ($params) {
                 if (!empty($params['cs_level'])) {
@@ -467,7 +467,7 @@ class Employee extends Backend
                     $this->error($row->getError());
                 }
                 //操作记录
-                $this->empRoleModel->addLog($emp2,$this->admin['id'], $params['cs_level'], $params['kq_level'], $role_remark);
+//                $this->empRoleModel->addLog($emp2,$this->admin['id'], $params['cs_level'], $params['kq_level'], $role_remark);
 
                 $this->success('');
             }
