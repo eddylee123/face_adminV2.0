@@ -463,6 +463,7 @@ class Employee extends Backend
                 }
                 $params['is_new'] = 0;
                 $res = $this->model->where(['emp_id_2'=>$emp2])->update($params);
+                var_dump($res);exit();
                 if ($res === false) {
                     $this->error($row->getError());
                 }
