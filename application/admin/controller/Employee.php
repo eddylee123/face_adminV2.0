@@ -449,7 +449,7 @@ class Employee extends Backend
 //            if ($length < 10 || $length > 255) {
 //                $this->error('描述内容长度为10~255个字');
 //            }
-            Arr::forget($params, ['emp_id_2','emp_name','id_card']);
+            Arr::forget($params, ['emp_id_2','emp_name','id_card']);var_dump($params);exit();
             if ($params) {
                 if (!empty($params['cs_level'])) {
                     $params['cs_level'] = array_sum($params['cs_level']);
