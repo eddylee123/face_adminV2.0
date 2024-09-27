@@ -469,7 +469,7 @@ class Employee extends Backend
                 //操作记录
 //                $this->empRoleModel->addLog($emp2,$this->admin['id'], $params['cs_level'], $params['kq_level'], $role_remark);
 
-                $this->success('');
+                $this->success('操作成功');
             }
             $this->error();
         }
