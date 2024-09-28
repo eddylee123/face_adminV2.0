@@ -808,7 +808,7 @@ class Employee extends Backend
             ->where(['id_card'=>$id_card,'status'=>0])
             ->find();
         if (empty($row)) {
-            $this->error('身份证号有误，请核对后再试', $_SERVER['HTTP_REFERER']);
+            $this->error('身份证号码有误，请核对后再试', $_SERVER['HTTP_REFERER']);
         }
         if (empty($row['come_date'])) $row['come_date'] = date('Y-m-d');
 
