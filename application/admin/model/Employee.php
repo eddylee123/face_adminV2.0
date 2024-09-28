@@ -314,7 +314,6 @@ class   Employee extends Model
 
     public function checkEmpStatus($id_card, $start, $end)
     {
-        return output(200);
         $str = "http://220.168.154.86:50522/GETEmpStatus?IDCARDS=%s&sDate=%s&eDate=%s";
         $url = sprintf($str, $id_card, $start, $end);
         $rs = Http::get($url);
