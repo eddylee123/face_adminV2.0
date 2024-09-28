@@ -449,7 +449,7 @@ class Employee extends Backend
 //            if ($length < 10 || $length > 255) {
 //                $this->error('描述内容长度为10~255个字');
 //            }
-            Arr::forget($params, ['emp_id_2','emp_name','id_card']);var_dump($params);exit();
+            Arr::forget($params, ['emp_id_2','emp_name','id_card']);
             if ($params) {
                 if (!empty($params['cs_level'])) {
                     $params['cs_level'] = array_sum($params['cs_level']);
@@ -463,7 +463,7 @@ class Employee extends Backend
                 }
                 $params['is_new'] = 0;
                 $res = $this->model->where(['emp_id_2'=>$emp2])->update($params);
-                var_dump($res);exit();
+
                 if ($res === false) {
                     $this->error($row->getError());
                 }
@@ -808,7 +808,7 @@ class Employee extends Backend
             ->where(['id_card'=>$id_card,'status'=>0])
             ->find();
         if (empty($row)) {
-            $this->error('暂无待确认基础资料，请核对后再试', $_SERVER['HTTP_REFERER']);
+            $this->error('身份证号有误，请核对后再试', $_SERVER['HTTP_REFERER']);
         }
         if (empty($row['come_date'])) $row['come_date'] = date('Y-m-d');
 
