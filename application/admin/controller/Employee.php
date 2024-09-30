@@ -593,7 +593,11 @@ class Employee extends Backend
             $this->error('请求参数异常', $_SERVER['HTTP_REFERER']);
         }
         //基础信息
-        $row = $this->model->where(['id_card'=>$id_card])->order('id', 'desc')->find();
+        $row = $this->model->where(['id_card'=>$id_card])
+            ->where('status','>', '1')
+            ->order('id', 'desc')
+            ->find();
+        if (empty($row)) $this->error('员工暂无法报道，请核对员工状态', $_SERVER['HTTP_REFERER']);
 
         //人脸信息
         $img = $this->empImgModel->where(['emp_id_2'=>$row['emp_id_2']])->find();
@@ -806,9 +810,10 @@ class Employee extends Backend
         //基础信息
         $row = $this->model
             ->where(['id_card'=>$id_card,'status'=>0])
+            ->order('id','desc')
             ->find();
         if (empty($row)) {
-            $this->error('身份证号码有误，请核对后再试', $_SERVER['HTTP_REFERER']);
+            $this->error('该身份证号暂无报名信息，请核对后再试', $_SERVER['HTTP_REFERER']);
         }
         if (empty($row['come_date'])) $row['come_date'] = date('Y-m-d');
 
