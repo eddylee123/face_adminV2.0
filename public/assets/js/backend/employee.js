@@ -160,11 +160,12 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                                 if (ret.code === 1) {
                                     if (ret.data.is == 0) {
                                         //新增
-                                        Fast.api.open(
-                                            'employee/add',
-                                            '添加',
-                                            {area:["100%", "100%"]
-                                            });
+                                        Toastr.error('暂无报名信息，请核对身份证号');
+                                        // Fast.api.open(
+                                        //     'employee/add',
+                                        //     '添加',
+                                        //     {area:["100%", "100%"]
+                                        //     });
                                     } else {
                                         Fast.api.open(
                                             'employee/sign?id_card='+ret.data.id,
