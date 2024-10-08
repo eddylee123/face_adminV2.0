@@ -76,9 +76,9 @@ class Employee extends Backend
         $this->roleStatusModel = new \app\admin\model\RoleStatus();
         $this->noticeModel = new \app\admin\model\Notice();
         $this->admin = Session::get('admin');
-//        $this->cs_list = $this->empRoleModel->csLevel($this->admin['org_id']);
-//        $this->kq_list = $this->empRoleModel->kqLevel($this->admin['org_id']);
-        $this->cs_list = $this->kq_list = [];
+        $this->cs_list = $this->empRoleModel->csLevel($this->admin['org_id']);
+        $this->kq_list = $this->empRoleModel->kqLevel($this->admin['org_id']);
+//        $this->cs_list = $this->kq_list = [];
         $this->view->assign("sexList", $this->model->getSexList());
         $this->view->assign("empSourceList", $this->model->getEmpSourceList());
         $this->view->assign("marryList", $this->model->getMarryList());
