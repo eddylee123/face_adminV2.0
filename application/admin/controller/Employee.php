@@ -150,7 +150,7 @@ class Employee extends Backend
                 ->count();
             $list = $this->model
                 ->field('id,emp_id,emp_id_2,emp_name,address,education,org_id,sex,id_card,
-                come_date,kq_date,try_date,emp_source,tel,age')
+                come_date,kq_date,try_date,emp_source,tel,age,status,create_time,delete_time')
                 ->where('status', 'egt' , 0)
                 ->where($where)
                 ->order($sort, $order)
