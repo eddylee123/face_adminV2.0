@@ -68,7 +68,10 @@ class Events
             //暂存
             $device_code = Gateway::getUidByClientId($client_id);
             if (empty(SocketCache::gets($device_code))) {
-                SocketCache::sets($device_code, json_encode($info['data']));
+                $val = json_encode($info['data']);
+                if (!empty($val['id'])) {
+                    SocketCache::sets($device_code, $val);
+                }
             }
         }
 
