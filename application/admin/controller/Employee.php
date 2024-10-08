@@ -689,24 +689,22 @@ class Employee extends Backend
      */
     public function detail($ids = null)
     {
-echo microtime().PHP_EOL;
+echo microtime(true).PHP_EOL;
         //基础信息
         $row = $this->model->where(['id'=>$ids])->find();
         if (!$row){
             $this->error(__('No Results were found'));
         }
-        echo microtime().PHP_EOL;
+        echo microtime(true).PHP_EOL;
         $from = $this->request->param('from', '');
         if ($from == 'notice') {
             //消息标记已读
             $this->noticeModel->read($ids, $this->admin['id']);
-        }        echo microtime().PHP_EOL;
-
+        }
         $kq_arr = $cs_arr = [];
         !empty($row['kq_level']) && $kq_arr = split_param($row['kq_level'], $this->kq_list);
         !empty($row['cs_level']) && $cs_arr = split_param($row['cs_level'], $this->cs_list);
-        echo microtime().PHP_EOL;
-
+        echo microtime(true).PHP_EOL;
         //人脸信息
         $img = $this->empImgModel->where(['emp_id_2'=>$row['emp_id_2']])->find();
         $img['img1'] = $img['img2'] = '/assets/img/face_default.png';
@@ -721,8 +719,7 @@ echo microtime().PHP_EOL;
                     $img['img2'] = "data:image/jpeg;base64," . base64_encode(file_get_contents($img['dis_img_url']));
                 }
             }
-        }        echo microtime().PHP_EOL;
-
+        }echo microtime(true).PHP_EOL;
         //体检信息
         $exam = $this->empExamModel->where(['emp_id_2' => $row['emp_id_2']])->order('id desc')->find();
 
@@ -743,16 +740,14 @@ echo microtime().PHP_EOL;
                 'exam_org' => '',
                 'status' => 0,
             ];
-        }        echo microtime().PHP_EOL;
-
+        }echo microtime(true).PHP_EOL;
         //进度处理
         $step = $row['status'] == 21 ? 2 : $row['status'];
         $index = $this->request->baseFile().'/employee?ref=addtabs';
         //部门编码
         $dept = $this->model->getDept($this->admin['org_id']);
         $deptList = $dept['Data'] ?? [];
-        echo microtime().PHP_EOL;exit();
-
+        echo microtime(true).PHP_EOL;exit();
         $this->view->assign("deptList", $deptList);
         $this->view->assign("stepList", $this->stepList);
         $this->view->assign("step", $step);
