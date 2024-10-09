@@ -43,8 +43,6 @@ class EmpValidate extends Validate
         'position'  => 'require|max:20',
         'status'  => 'require|max:11',
         'transport'  => 'require|max:20',
-        'cs_level'  => 'require|max:11',
-        'kq_level'  => 'require|max:11',
         'contract_date'  => 'require|max:200',
         'contract_validate'  => 'require|max:200',
         'auth_date'  => 'require|max:200',

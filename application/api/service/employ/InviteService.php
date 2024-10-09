@@ -249,13 +249,13 @@ class InviteService extends BaseService
             'kq_list' => [],
             'cs_list' => [],
         ];
-        $roleConf = ConfigService::instance()->levelList($orgId);
-        if ($empInfo['kq_level'] > 0) {
-            $role['kq_list'] = split_param($empInfo['kq_level'], $roleConf['kq_list']);
-        }
-        if ($empInfo['cs_level'] > 0) {
-            $role['cs_list'] = split_param($empInfo['cs_level'], $roleConf['cs_list']);
-        }
+//        $roleConf = ConfigService::instance()->levelList($orgId);
+//        if ($empInfo['kq_level'] > 0) {
+//            $role['kq_list'] = split_param($empInfo['kq_level'], $roleConf['kq_list']);
+//        }
+//        if ($empInfo['cs_level'] > 0) {
+//            $role['cs_list'] = split_param($empInfo['cs_level'], $roleConf['cs_list']);
+//        }
 
         //部门编码
         $deptList = $this->empModel->getDept($orgId);
@@ -351,10 +351,10 @@ class InviteService extends BaseService
             //获取工号
             $params['emp_id'] = $empData['data'];
             //开启所有权限
-            $roleConf = ConfigService::instance()->levelList($row['org_id']);
-            $params['cs_level'] = array_sum(array_keys($roleConf['cs_list']));
-            $params['kq_level'] = array_sum(array_keys($roleConf['kq_list']));
-            $params['is_new'] = 0;
+//            $roleConf = ConfigService::instance()->levelList($row['org_id']);
+//            $params['cs_level'] = array_sum(array_keys($roleConf['cs_list']));
+//            $params['kq_level'] = array_sum(array_keys($roleConf['kq_list']));
+//            $params['is_new'] = 0;
             $params['status'] = 4;
             $params['kq_date'] = date('Y-m-d');
 
