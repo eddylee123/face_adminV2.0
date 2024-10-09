@@ -596,7 +596,7 @@ class Employee extends Backend
         }
         //基础信息
         $row = $this->model->where(['id_card'=>$id_card])
-            ->where('status','>', '1')
+            ->where('status','>', '0')
             ->order('id', 'desc')
             ->find();
         if (empty($row)) $this->error('员工暂无法报道，请核对员工状态', $_SERVER['HTTP_REFERER']);
