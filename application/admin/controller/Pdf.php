@@ -90,6 +90,7 @@ class Pdf extends Backend
             }
             if(!empty($v['work_exp'])) {
                 $work_arr = json_decode($v['work_exp'], true);
+                var_dump(end($work_arr));exit();
                 if (!empty(end($work_arr))) {
                     $v['work_exp_arr'] = array_map(function ($item){
                         if (empty($item['name'])) {
