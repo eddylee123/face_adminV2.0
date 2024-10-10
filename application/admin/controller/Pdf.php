@@ -91,7 +91,14 @@ class Pdf extends Backend
             if(!empty($v['work_exp'])) {
                 $work_arr = json_decode($v['work_exp'], true);
                 if (!empty(end($work_arr))) {
-                    $v['work_exp_arr'] = [end($work_arr)];
+                    $v['work_exp_arr'] = array_map(function ($item){
+                        return [
+                            'startDate' => $item['startDate'],
+                            'endDate' => $item['endDate'],
+                            'name' => $item['name'] ?? '',
+                            'tel' => $item['tel'],
+                        ];
+                    },end($work_arr));
                 }
             }
             if(!empty($v['family_member'])) {
