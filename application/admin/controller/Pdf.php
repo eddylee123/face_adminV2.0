@@ -93,7 +93,7 @@ class Pdf extends Backend
                 if (!empty(end($work_arr))) {
                     $tmpWork = end($work_arr);
                     $v['work_exp_arr'] = array_map(function ($item){
-                        if (empty($item['name'])) {
+                        if (is_array($item)) {
                             $item['name'] = '';
                         }
                         return $item;
