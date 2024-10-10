@@ -104,7 +104,7 @@ class Pdf extends Backend
                         return $item;
                     },$family_arr);
                 }
-                $family_num = count($v['family_member_arr']);
+                $family_num = isset($v['family_member_arr']) ? count($v['family_member_arr']) : 0;
                 for ($i=0; $i<(3-$family_num); $i++) {
                     array_push($v['family_member_arr'], [
                         'name' => '&nbsp;',
