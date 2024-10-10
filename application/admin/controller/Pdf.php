@@ -90,14 +90,14 @@ class Pdf extends Backend
             }
             if(!empty($v['work_exp'])) {
                 $work_arr = json_decode($v['work_exp'], true);
-                var_dump(end($work_arr));exit();
                 if (!empty(end($work_arr))) {
+                    $tmpWork = end($work_arr);
                     $v['work_exp_arr'] = array_map(function ($item){
                         if (empty($item['name'])) {
                             $item['name'] = '';
                         }
                         return $item;
-                    },end($work_arr));
+                    },$tmpWork);
                 }
             }
             if(!empty($v['family_member'])) {
