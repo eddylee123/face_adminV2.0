@@ -848,13 +848,19 @@ function str_trim($str, $char = ',')
 
 function get_age($birthday)
 {
-    list($year, $month, $day) = explode("-", $birthday);
-    $year_diff = date("Y") - $year;
-    $month_diff = date("m") - $month;
-    $day_diff = date("d") - $day;
-    if ($day_diff < 0 || $month_diff < 0)
-        $year_diff--;
-    return $year_diff;
+    $age = date("Y") - date("Y", strtotime($birthday));
+    $birthMonth = date("m", strtotime($birthday));
+    $currentMonth = date("m");
+    if ($currentMonth < $birthMonth) {
+        $age--;
+    } else if ($currentMonth == $birthMonth) {
+        $birthDay = date("d", strtotime($birthday));
+        $currentDay = date("d");
+        if ($currentDay < $birthDay) {
+            $age--;
+        }
+    }
+    return $age;
 }
 
 function split_param($level, $level_list)

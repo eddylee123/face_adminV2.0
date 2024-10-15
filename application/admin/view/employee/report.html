@@ -275,6 +275,7 @@
     {if $row['status'] == 3}
     <div class="title">4.详细资料</div>
     <div class="area">
+        {if $row['emp_source'] == '合同工'}
         <div class="form-group">
             <label class="control-label col-xs-12 col-sm-2"><span>*</span>{:__('Contract_date')}:</label>
             <div class="col-xs-12 col-sm-3">
@@ -285,6 +286,7 @@
                 <input id="c-contract_validate" data-rule="required" class="form-control datetimepicker" data-date-format="YYYY-MM-DD" data-use-current="true" name="row[contract_validate]" type="text" value="">
             </div>
         </div>
+        {/if}
         <div class="form-group">
             <label class="control-label col-xs-12 col-sm-2">{:__('Dept_id')}:</label>
             <div class="col-xs-12 col-sm-3">

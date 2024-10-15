@@ -103,6 +103,7 @@ class Employee extends Backend
      */
     public function index()
     {
+        var_dump(get_age('1994-11-16'));exit();
         //设置过滤方法
         $this->request->filter(['strip_tags','trim']);
         if ($this->request->isAjax())
