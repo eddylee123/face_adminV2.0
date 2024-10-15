@@ -190,8 +190,8 @@ class   Employee extends Model
         return [
             '' => '',
             'OWN' => '自主报名',
-            'EMP' => '一线介绍',
-            'ADMIN' => '行管介绍',
+            'EMP' => '内部员工介绍',
+//            'ADMIN' => '行管介绍',
             'GOV' => '政府介绍',
             'HOME' => '夫妻档',
         ];
