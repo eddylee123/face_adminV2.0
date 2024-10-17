@@ -115,7 +115,7 @@ class Employ extends Backend
         $allRow = $currentSheet->getHighestRow(); //取得一共有多少行
 
         $dataArr = [];
-        for ($currentRow = 3; $currentRow <= $allRow; $currentRow++) {
+        for ($currentRow = 2; $currentRow <= $allRow; $currentRow++) {
             $cert_number = trim($currentSheet->getCellByColumnAndRow(1, $currentRow)->getValue());
             $username = trim($currentSheet->getCellByColumnAndRow(2, $currentRow)->getValue());
             $age = trim($currentSheet->getCellByColumnAndRow(3, $currentRow)->getValue());
