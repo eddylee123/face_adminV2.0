@@ -139,10 +139,15 @@ class Employ extends Backend
             !empty($cert_date) && $cert_date = format_time($cert_date);
             !empty($cert_validity) && $cert_validity = format_time($cert_validity);
             //判断去重
-            $is = $this->empExamModel
+            $isExam = $this->empExamModel
                 ->where(['id_card'=>$id_card,'exam_date'=>$exam_date])
-                ->value('id');
-            if (!empty($is)) continue;
+                ->field('id,status')
+                ->find();
+            if (!empty($isExam)) {
+                $status = $state == '合格' ? 1 : 2;
+                if ($state == '不合格' ) continue;
+                if ($status == $isExam['status']) continue;
+            }
 
             $dataArr[] = compact('username','age','id_card','tel','sex','cert_number',
                 'exam_date','cert_date','cert_validity','remark','re_exam','state');
