@@ -142,11 +142,13 @@ class Employ extends Backend
             $isExam = $this->empExamModel
                 ->where(['id_card'=>$id_card,'exam_date'=>$exam_date])
                 ->field('id,status')
-                ->find();
+                ->select();
             if (!empty($isExam)) {
+                $isExam = collection($isExam)->toArray();
+                $endExam = end($isExam);
                 $status = $state == '合格' ? 1 : 2;
                 if ($state == '不合格' ) continue;
-                if ($status == $isExam['status']) continue;
+                if ($status == $endExam['status']) continue;
             }
 
             $dataArr[] = compact('username','age','id_card','tel','sex','cert_number',
