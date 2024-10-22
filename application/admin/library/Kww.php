@@ -69,7 +69,7 @@ class Kww
     public static function login()
     {
         if (Env::get('app.master')) {
-            $url = "http://10.254.30.50:8092/noauth/login";
+            $url = "http://10.249.0.11:8090/noauth/login";
         } else {
             $url = self::kww()."/api/noauth/login";
         }
@@ -133,7 +133,7 @@ class Kww
         $goStr = urlencode(self::kww()."/".$go);
         $urlPar = urlencode(self::kww()."/api");
         if (Env::get('app.master')) {
-            $url = "http://10.254.30.50:8092/logout?go=$goStr&url=$urlPar";
+            $url = "http://10.249.0.11:8090/logout?go=$goStr&url=$urlPar";
         } else {
             $url = self::kww()."/api/logout?go=$goStr&url=$urlPar";
         }
@@ -154,7 +154,7 @@ class Kww
     {
         $header = self::header();
         if (Env::get('app.master')) {
-            $url = "http://10.254.30.50:8092/m/buckets/app/{$appId}/objects";
+            $url = "http://10.249.0.11:8090/m/buckets/app/{$appId}/objects";
         } else {
             $url = self::kww()."/api/m/buckets/app/{$appId}/objects";
         }
