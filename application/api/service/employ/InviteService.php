@@ -141,7 +141,7 @@ class InviteService extends BaseService
         try {
             $row = $this->empModel->where(['emp_id_2'=>$emp2])->find();
             if (!$row){
-                app_exception('数据不存在');
+                app_exception('报名信息不存在');
             }
             $params['is_new'] = 0;
 
@@ -220,7 +220,7 @@ class InviteService extends BaseService
     {
         //基础信息
         if (!$empInfo){
-            app_exception('数据不存在');
+            app_exception('报名信息不存在');
         }
 
         //人脸信息
@@ -277,7 +277,7 @@ class InviteService extends BaseService
         $emp2 = $params['emp_id_2'];
         $row = $this->empModel->where(['emp_id_2'=>$emp2])->find();
         if (!$row) {
-            app_exception('数据不存在');
+            app_exception('报名信息不存在');
         }
 
         $data = [
@@ -337,7 +337,7 @@ class InviteService extends BaseService
                 ->order('id', 'desc')
                 ->find();
             if (!$row) {
-                app_exception('数据不存在');
+                app_exception('报名信息不存在');
             }
             if ($row['status'] != 3){
                 app_exception('当前员工暂无法报道，请确认状态后再试~');
