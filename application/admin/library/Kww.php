@@ -69,7 +69,7 @@ class Kww
     public static function login()
     {
         if (Env::get('app.master')) {
-            $url = "http://10.254.30.50:8080/noauth/login";
+            $url = "http://10.254.30.50:8092/noauth/login";
         } else {
             $url = self::kww()."/api/noauth/login";
         }
@@ -96,7 +96,7 @@ class Kww
         Cookie::forever(BaseCache::kww_token, $tokenId);
 
         if (Env::get('app.master')) {
-            $url = "http://10.254.30.50:8080/w/dispatch";
+            $url = "http://10.249.0.11:8090/w/dispatch";
         } else {
             $url = self::kww() . "/api/w/dispatch";
         }
@@ -133,7 +133,7 @@ class Kww
         $goStr = urlencode(self::kww()."/".$go);
         $urlPar = urlencode(self::kww()."/api");
         if (Env::get('app.master')) {
-            $url = "http://10.254.30.50:8080/logout?go=$goStr&url=$urlPar";
+            $url = "http://10.254.30.50:8092/logout?go=$goStr&url=$urlPar";
         } else {
             $url = self::kww()."/api/logout?go=$goStr&url=$urlPar";
         }
@@ -154,7 +154,7 @@ class Kww
     {
         $header = self::header();
         if (Env::get('app.master')) {
-            $url = "​https://jkqglpt.kwwict.com:18003/api/api/m/buckets/app/{$appId}/objects";
+            $url = "http://10.254.30.50:8092/m/buckets/app/{$appId}/objects";
         } else {
             $url = self::kww()."/api/m/buckets/app/{$appId}/objects";
         }
@@ -188,7 +188,7 @@ class Kww
     {
         $header = self::header();
         if (Env::get('app.master')) {
-            $url = "​https://jkqglpt.kwwict.com:18003/api/w/dispatch";
+            $url = "http://10.249.0.11:8090/w/dispatch";
         } else {
             $url = self::kww() . "/api/w/dispatch";
         }
@@ -231,7 +231,7 @@ class Kww
     {
         $header = self::header();
         if (Env::get('app.master')) {
-            $url = "​https://jkqglpt.kwwict.com:18003/api/w/dispatch";
+            $url = "http://10.249.0.11:8090/w/dispatch";
         } else {
             $url = "http://220.168.154.86:18801/api/w/dispatch";
         }
@@ -265,7 +265,7 @@ class Kww
     {
         $header = self::header();
         if (Env::get('app.master')) {
-            $url = "​https://jkqglpt.kwwict.com:18003/api/w/dispatch";
+            $url = "http://10.249.0.11:8090/w/dispatch";
         } else {
             $url = "http://220.168.154.86:18801/api/w/dispatch";
         }
@@ -301,9 +301,9 @@ class Kww
     {
         $header = self::header();
         if (Env::get('app.master')) {
-            $url = "​https://jkqglpt.kwwict.com:18003/api/w/dispatch";
+            $url = "http://10.249.0.11:8090/w/dispatch";
         } else {
-            $url = "https://kwwhrp.kwwict.com:18801/api/w/dispatch";
+            $url = "http://220.168.154.86:18801/api/w/dispatch";
         }
         $body = [
             "service" => "employee.info.save",
@@ -332,7 +332,7 @@ class Kww
     {
         $header = self::header();
         if (Env::get('app.master')) {
-            $url = "​https://jkqglpt.kwwict.com:18003/api/api/w/dispatch";
+            $url = "http://10.249.0.11:8090/w/dispatch";
         } else {
             $url = self::kww() . "/api/w/dispatch";
         }
@@ -366,9 +366,9 @@ class Kww
     public static function getTmpNo($orgId)
     {
         if (Env::get('app.master')) {
-            $url = "http://10.245.0.10:9090/emp/tmpNo?baseNo=$orgId";
+            $url = "http://10.249.0.11:8090/emp/tmpNo?baseNo=$orgId";
         } else {
-            $url = "http://10.254.30.36:8099/emp/tmpNo?baseNo=$orgId";
+            $url = "http://10.254.30.36:8085/emp/tmpNo?baseNo=$orgId";
         }
         $rs = Http::get($url);
 
@@ -381,33 +381,5 @@ class Kww
         }
 
         return $tmpNo;
-    }
-
-    /**
-     * 新增获取工号
-     * @param $param
-     * @return array|mixed
-     * DateTime: 2024-06-04 15:42
-     */
-    public static function saveGetId($param)
-    {
-        if (Env::get('app.master')) {
-            $url = "http://10.245.0.10:9092/employee/info/save";
-        } else {
-            $url = "http://10.254.30.59:8090/employee/info/save";
-        }
-        $body = [
-            "service" => "employee.info.save",
-            "version" => "1.0.0",
-            "data" => json_encode($param)
-        ];
-        $rs = curl_request($url, 'POST', $body);
-
-        $data = [];
-        if ($rs) {
-            $data = json_decode($rs, true);
-        }
-
-        return $data;
     }
 }
