@@ -536,7 +536,9 @@ class InviteService extends BaseService
         for ($currentRow = 2; $currentRow <= $allRow; $currentRow++) {
             $emp_name = trim($currentSheet->getCellByColumnAndRow(1, $currentRow)->getValue());
             $id_card = trim($currentSheet->getCellByColumnAndRow(2, $currentRow)->getValue());
-            $tel = trim($currentSheet->getCellByColumnAndRow(5, $currentRow)->getValue());
+            $tel = trim($currentSheet->getCellByColumnAndRow(3, $currentRow)->getValue());
+            $shoe = trim($currentSheet->getCellByColumnAndRow(4, $currentRow)->getValue());
+            $all++;
 
             if (!is_id_number($id_card)) {
                 continue;
@@ -545,54 +547,23 @@ class InviteService extends BaseService
             //判断去重
             $is = $this->examModel
                 ->where(['id_card'=>$id_card])
+                ->where('status','=',0)
                 ->value('id');
-            if (!empty($is)) continue;
-
-            $data = compact('username','age','id_card','tel','sex','cert_number',
-                'exam_date','cert_date','cert_validity','remark','re_exam','state');
-            $all++;
-
-            $emp_info = $this->empModel
-                ->where(['id_card' => $data['id_card']])
-                ->whereIn('status', [1,2,21,4])
-                ->field('emp_id_2,status')
-                ->order('id','desc')
-                ->find();
-            if (!empty($emp_info)) {
-                //状态判断
-                $emp_id_2 = $emp_info['emp_id_2'];
-                $state = $data['state'];
-                unset($data['state']);
-
-                $data['emp_id_2'] = $emp_id_2;
-                $data['status'] = $state == '合格' ? 1 : 2;
-
-                //更新体检信息
-                $data['create_time'] = $time;
-                $res2 = $this->examModel->insert($data);
-                if ($res2 === false) {
-                    $err_msg = '数据更新失败';
-                    $errArr[] = compact('cert_number','username','tel','id_card','exam_date','state','err_msg');
-                    $error++;
-                    continue;
-                }
-                //记录
-                $success++;
-
-                //重复数据判断
-                if ($emp_info['status'] != 4) {
-                    $emp_status = $data['status'] == 1 ? 3 : 21;
-                    $res3 = $this->empModel->where(['emp_id_2'=>$emp_id_2])->update(['status'=>$emp_status]);
-                    if ($res3 === false) {
-                        throw new Exception('批量导入失败');
-                    }
-                }
-
-            } else {
-                //失败记录
-                $err_msg = '员工状态异常，无法导入';
-                $errArr[] = compact('cert_number','username','tel','id_card','exam_date','state','err_msg');
+            if (!empty($is)) {
+                $errArr = compact('emp_name','id_card','tel','shoe');
                 $error++;
+                continue;
+            }
+
+            $status = 0;
+            $emp_id_2 = '';
+            $dataArr[] = compact('emp_name','id_card','tel','shoe','status','emp_id_2');
+            $success++;
+        }
+        if (!empty($dataArr)) {
+            $rs1 = $this->empModel->saveAll($dataArr);
+            if ($rs1 === false) {
+                app_exception('导入失败，请联系管理员');
             }
         }
 
@@ -602,7 +573,7 @@ class InviteService extends BaseService
         //导出失败记录
         $errData = [];
         if (!empty($errArr)) {
-            $header = ['健康证号','姓名','身份证号','手机号','体检日期','是否合格','失败原因'];
+            $header = ['姓名','身份证号','手机号','鞋码'];
             $errData = CommonService::instance()->putExcel($header, $errArr, '导入失败记录');
         }
 

@@ -184,4 +184,15 @@ class Invite extends BaseController
 
         app_response(200, $rs);
     }
+
+    /**
+     * 劳务工导入
+     * DateTime: 2024-10-22 13:27
+     */
+    public function importEmp()
+    {
+        $rs = $this->inviteSer->importEmp($this->Data['file']);
+
+        app_response(200, $rs);
+    }
 }
