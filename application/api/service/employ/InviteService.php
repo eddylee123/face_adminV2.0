@@ -557,7 +557,8 @@ class InviteService extends BaseService
 
             $status = 0;
             $emp_id_2 = '';
-            $dataArr[] = compact('emp_name','id_card','tel','shoe','status','emp_id_2');
+            $emp_source = '劳务工';
+            $dataArr[] = compact('emp_name','id_card','tel','shoe','status','emp_id_2','emp_source');
             $success++;
         }
         if (!empty($dataArr)) {
