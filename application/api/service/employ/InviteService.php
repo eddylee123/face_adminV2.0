@@ -48,7 +48,7 @@ class InviteService extends BaseService
     public function initEmpModel(string $orgId, array $param)
     {
         $object = $this->empModel
-            ->field('emp_id_2,card_id,card_id_enc', true)
+            ->field('emp_id_3,card_id,card_id_enc', true)
             ->where('org_id', $orgId)
             ->where('status', 'egt' , 0)
             ->where('status', '<>' , 21);
