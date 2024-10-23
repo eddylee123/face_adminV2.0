@@ -141,13 +141,31 @@
         </div>
     </div>
     <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2"><span>*</span>{:__('intro_source')}:</label>
+        <div class="col-xs-12 col-sm-3">
+            <select  id="c-intro_source" data-rule="required" class="form-control selectpicker" name="row[intro_source]">
+                {foreach name="intro_source" item="vo"}
+                <option value="{$key}" {in name="key" value="$row.intro_source"}selected{/in}>{$vo}</option>
+                {/foreach}
+            </select>
+        </div>
         <label class="control-label col-xs-12 col-sm-2">{:__('Intro_name')}:</label>
         <div class="col-xs-12 col-sm-3">
             <input id="c-intro_name" class="form-control" name="row[intro_name]" type="text" value="{$row.intro_name|htmlentities}" >
         </div>
+    </div>
+    <div class="form-group">
         <label class="control-label col-xs-12 col-sm-2">{:__('Intro_emp_id')}:</label>
         <div class="col-xs-12 col-sm-3">
             <input id="c-intro_emp_id" class="form-control" name="row[intro_emp_id]" type="text" value="{$row.intro_emp_id|htmlentities}" >
+        </div>
+        <label class="control-label col-xs-12 col-sm-2">{:__('intro_rel')}:</label>
+        <div class="col-xs-12 col-sm-3">
+            <select id="c-intro_rel" class="form-control selectpicker" name="row[intro_rel]">
+                {foreach name="intro_rel" item="vo"}
+                <option value="{$key}" {in name="key" value="$row.intro_rel"}selected{/in}>{$vo}</option>
+                {/foreach}
+            </select>
         </div>
     </div>
     <div class="form-group">
@@ -352,6 +370,7 @@
                 'row[tel]': "required",
                 'row[army]': "required",
                 'row[shoe]': "required",
+                'row[intro_source]': "required",
             }
         });
     })

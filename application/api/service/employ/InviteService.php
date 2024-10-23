@@ -41,7 +41,7 @@ class InviteService extends BaseService
             ->order('status,create_time', 'asc')
             ->paginate(['list_rows' => $param['page_size'], 'page' => $param['page']])
             ->toArray();
-        
+
         return $list;
     }
 
@@ -312,8 +312,8 @@ class InviteService extends BaseService
                 ->field('status,org_id,emp_source,emp_name')
                 ->where(['id_card'=>$idCard,'status'=>0])
                 ->find();
-            if (!$row) {
-                app_exception('暂无待确认基础资料，请核对后再试');
+            if (empty($row)) {
+                app_exception('该身份证号暂无报名信息，请核对后再试');
             }
             if (empty($row['come_date'])) $row['come_date'] = date('Y-m-d');
             if (!empty($orgId)) {
@@ -339,10 +339,11 @@ class InviteService extends BaseService
             $row = $this->empModel
                 ->field('id,status,org_id,emp_source,emp_name,emp_id_2')
                 ->where(['id_card'=>$idCard])
+                ->where('status','>', '0')
                 ->order('id', 'desc')
                 ->find();
             if (!$row) {
-                app_exception('数据不存在');
+                app_exception('员工暂无法报道，请核对员工状态');
             }
             if (!in_array($row['status'], [2,3])){
                 if ($row['status'] == 1) {
@@ -403,6 +404,7 @@ class InviteService extends BaseService
                 ->order("id","desc")
                 ->distinct(true)
                 ->column('id,status,cert_date,cert_validity', 'emp_id_2');
+            $introSource = $this->empModel->introSource();
 
             $data = [];
             foreach ($list as $v) {
@@ -434,18 +436,20 @@ class InviteService extends BaseService
                     $exam,
                     $v['emp_id_2'],
                     $v['position'],
-                    $v['intro_name'],
-                    $v['intro_emp_id'],
                     $v['remark'],
                     $v['serv_company'],
                     $cert_date,
                     $cert_validity,
-                    $armyList[$v['army']]
+                    $armyList[$v['army']],
+                    $introSource[$v['intro_source']] ?? '',
+                    $v['intro_name'],
+                    $v['intro_emp_id'],
+                    $v['intro_rel']
                 ];
             }
             //上传excel
             $header = ['工号','姓名','性别','身份证号码','身份证住址','年龄','电话','民族','紧急联系人','紧急联系人电话','与本人关系','鞋码','婚否','身份证有效期',
-                '学历','员工类型','体检结果','临时工号','意向岗位','介绍人','介绍人工号','口味王工作经验','劳务公司','健康证日期','健康证结束日期','是否退伍'];
+                '学历','员工类型','体检结果','临时工号','意向岗位','口味王工作经验','劳务公司','健康证日期','健康证结束日期','是否退伍','招聘渠道','介绍人/单位','介绍人工号','介绍人关系'];
             return CommonService::instance()->putExcel($header, $data, '招聘人员');
         }
     }

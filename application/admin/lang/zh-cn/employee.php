@@ -31,7 +31,7 @@ return [
     'Age'              => '年龄',
     'Shoe'             => '鞋码',
     'Army'             => '是否退伍',
-    'Intro_name'       => '介绍人姓名',
+    'Intro_name'       => '介绍人/单位',
     'Intro_emp_id'     => '介绍人工号',
     'Position'         => '意向岗位',
     'Step'             => '完成步骤',
@@ -65,4 +65,6 @@ return [
     'Black'      => '黑名单',
     'Fault'      => '记大过',
     'Auth_date'      => '权限过期时间',
+    'intro_source'      => '招聘渠道',
+    'intro_rel'      => '介绍人关系',
 ];

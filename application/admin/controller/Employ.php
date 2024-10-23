@@ -115,7 +115,7 @@ class Employ extends Backend
         $allRow = $currentSheet->getHighestRow(); //取得一共有多少行
 
         $dataArr = [];
-        for ($currentRow = 3; $currentRow <= $allRow; $currentRow++) {
+        for ($currentRow = 2; $currentRow <= $allRow; $currentRow++) {
             $cert_number = trim($currentSheet->getCellByColumnAndRow(1, $currentRow)->getValue());
             $username = trim($currentSheet->getCellByColumnAndRow(2, $currentRow)->getValue());
             $age = trim($currentSheet->getCellByColumnAndRow(3, $currentRow)->getValue());
@@ -139,10 +139,17 @@ class Employ extends Backend
             !empty($cert_date) && $cert_date = format_time($cert_date);
             !empty($cert_validity) && $cert_validity = format_time($cert_validity);
             //判断去重
-            $is = $this->empExamModel
+            $isExam = $this->empExamModel
                 ->where(['id_card'=>$id_card,'exam_date'=>$exam_date])
-                ->value('id');
-            if (!empty($is)) continue;
+                ->field('id,status')
+                ->select();
+            if (!empty($isExam)) {
+                $isExam = collection($isExam)->toArray();
+                $endExam = end($isExam);
+                $status = $state == '合格' ? 1 : 2;
+                if ($state == '不合格' ) continue;
+                if ($status == $endExam['status']) continue;
+            }
 
             $dataArr[] = compact('username','age','id_card','tel','sex','cert_number',
                 'exam_date','cert_date','cert_validity','remark','re_exam','state');
@@ -155,7 +162,8 @@ class Employ extends Backend
             $emp_info = $this->model
                 ->where(['id_card' => $data['id_card']])
                 ->whereIn('status', [1,2,21,4])
-                ->field('emp_id_2,status')
+                ->field('id,emp_id_2,status')
+                ->order('id','desc')
                 ->find();
             if (!empty($emp_info)) {
                 //状态判断
@@ -251,6 +259,7 @@ class Employ extends Backend
         $spreadsheet = new Spreadsheet();
         $sheet = $spreadsheet->getActiveSheet();
         $armyList = $this->model->getArmyList();
+        $introSource = $this->model->introSource();
 
         //设置表头
         $sheet->setCellValue('A1', '工号');
@@ -273,13 +282,15 @@ class Employ extends Backend
         $sheet->setCellValue('R1', '是否拍照');
         $sheet->setCellValue('S1', '临时工号');
         $sheet->setCellValue('T1', '意向岗位');
-        $sheet->setCellValue('U1', '介绍人');
-        $sheet->setCellValue('V1', '介绍人工号');
         $sheet->setCellValue('W1', '口味王工作经验');
         $sheet->setCellValue('X1', '劳务公司');
         $sheet->setCellValue('Y1', '健康证日期');
         $sheet->setCellValue('Z1', '健康证结束日期');
         $sheet->setCellValue('AA1', '是否退伍');
+        $sheet->setCellValue('AB1', '招聘渠道');
+        $sheet->setCellValue('AC1', '介绍人/单位');
+        $sheet->setCellValue('AD1', '介绍人工号');
+        $sheet->setCellValue('AE1', '介绍人关系');
 
         //改变此处设置的长度数值
         $sheet->getColumnDimension('A')->setWidth(15);
@@ -322,6 +333,7 @@ class Employ extends Backend
                     $cert_validity = $examArr[$v['emp_id_2']]['cert_validity'];
                 }
                 $img = !empty($imgArr[$v['emp_id_2']]) ? '已拍照' : '未拍照';
+                $introS = $introSource[$v['intro_source']] ?? '';
 
                 //输出表格
                 $sheet->setCellValueExplicitByColumnAndRow(1, $row, $v['emp_id'], \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING);
@@ -344,13 +356,16 @@ class Employ extends Backend
                 $sheet->setCellValueExplicitByColumnAndRow(18, $row, $img, \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING);
                 $sheet->setCellValueExplicitByColumnAndRow(19, $row, $v['emp_id_2'], \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING);
                 $sheet->setCellValueExplicitByColumnAndRow(20, $row, $v['position'], \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING);
-                $sheet->setCellValueExplicitByColumnAndRow(21, $row, $v['intro_name'], \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING);
-                $sheet->setCellValueExplicitByColumnAndRow(22, $row, $v['intro_emp_id'], \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING);
                 $sheet->setCellValueExplicitByColumnAndRow(23, $row, $v['remark'], \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING);
                 $sheet->setCellValueExplicitByColumnAndRow(24, $row, $v['serv_company'], \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING);
                 $sheet->setCellValueExplicitByColumnAndRow(25, $row, $cert_date, \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING);
                 $sheet->setCellValueExplicitByColumnAndRow(26, $row, $cert_validity, \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING);
                 $sheet->setCellValueExplicitByColumnAndRow(27, $row, $armyList[$v['army']], \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING);
+                $sheet->setCellValueExplicitByColumnAndRow(28, $row, $introS, \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING);
+                $sheet->setCellValueExplicitByColumnAndRow(29, $row, $v['intro_name'], \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING);
+                $sheet->setCellValueExplicitByColumnAndRow(30, $row, $v['intro_emp_id'], \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING);
+                $sheet->setCellValueExplicitByColumnAndRow(31, $row, $v['intro_rel'], \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING);
+
 
                 $row++;
             }
