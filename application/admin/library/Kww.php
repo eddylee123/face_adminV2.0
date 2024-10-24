@@ -382,4 +382,32 @@ class Kww
 
         return $tmpNo;
     }
+
+    /**
+     * 新增获取工号
+     * @param $param
+     * @return array|mixed
+     * DateTime: 2024-06-04 15:42
+     */
+    public static function saveGetId($param)
+    {
+        if (Env::get('app.master')) {
+            $url = "http://10.249.0.12:9092/employee/info/save";
+        } else {
+            $url = "http://10.254.30.59:8090/employee/info/save";
+        }
+        $body = [
+            "service" => "employee.info.save",
+            "version" => "1.0.0",
+            "data" => json_encode($param)
+        ];
+        $rs = curl_request($url, 'POST', $body);
+
+        $data = [];
+        if ($rs) {
+            $data = json_decode($rs, true);
+        }
+
+        return $data;
+    }
 }
