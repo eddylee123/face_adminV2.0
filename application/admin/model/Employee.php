@@ -185,6 +185,32 @@ class Employee extends Model
         ];
     }
 
+    public function introSource()
+    {
+        return [
+            '' => '',
+            'OWN' => '自主报名',
+            'EMP' => '内部员工介绍',
+//            'ADMIN' => '行管介绍',
+            'GOV' => '政府介绍',
+            'HOME' => '夫妻档',
+        ];
+    }
+
+    public function introRel()
+    {
+        return [
+            '' => '',
+            '夫妻' => '夫妻',
+            '父母' => '父母',
+            '子女' => '子女',
+            '兄弟' => '兄弟',
+            '姐妹' => '姐妹',
+            '朋友' => '朋友',
+            '其他亲戚' => '其他亲戚',
+        ];
+    }
+
     public function getTempId($org_id)
     {
         $tempId = Kww::getTmpNo($org_id);
