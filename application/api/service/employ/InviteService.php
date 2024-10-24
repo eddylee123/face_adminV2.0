@@ -440,7 +440,7 @@ class InviteService extends BaseService
                     $v['serv_company'],
                     $cert_date,
                     $cert_validity,
-                    $armyList[$v['army']],
+                    $armyList[$v['army']] ?? '',
                     $introSource[$v['intro_source']] ?? '',
                     $v['intro_name'],
                     $v['intro_emp_id'],
