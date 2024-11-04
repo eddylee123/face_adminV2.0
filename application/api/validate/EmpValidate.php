@@ -145,5 +145,6 @@ class EmpValidate extends Validate
         'sign' => ['id_card'],
         'report' => ['id_card','dept_id'],
         'exam_list' => ['emp_id_2'],
+        'leave' => ['emp_no'],
     ];
 }
