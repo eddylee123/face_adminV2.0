@@ -18,11 +18,11 @@ class Normal extends BaseController
     }
     public function leave()
     {
-        $result = $this->empValid->scene('leave')->check($this->Data);
-        if (!$result) {
-            app_exception($this->empValid->getError());
+        $param = $this->Data;
+        if (empty($param['EMP_NO'])) {
+            app_exception('工号不能为空');
         }
-        $rs = $this->normalSer->leaveHandle($this->Data['emp_id']);
+        $rs = $this->normalSer->leaveHandle($param['EMP_NO']);
 
         app_response(200, $rs);
     }
