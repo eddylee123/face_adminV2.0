@@ -313,8 +313,8 @@ class InviteService extends BaseService
                 ->field('status,org_id,emp_source,emp_name')
                 ->where(['id_card'=>$idCard,'status'=>0])
                 ->find();
-            if (!$row) {
-                app_exception('暂无待确认基础资料，请核对后再试');
+            if (empty($row)) {
+                app_exception('该身份证号暂无报名信息，请核对后再试');
             }
             if (empty($row['come_date'])) $row['come_date'] = date('Y-m-d');
             if (!empty($orgId)) {
