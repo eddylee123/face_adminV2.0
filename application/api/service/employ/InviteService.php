@@ -10,6 +10,7 @@ use app\admin\model\EmpFile;
 use app\admin\model\EmpImg;
 use app\admin\model\Employee;
 use app\admin\model\Manager;
+use app\api\library\Base;
 use app\api\service\api\CommonService;
 use app\api\service\BaseService;
 use PhpOffice\PhpSpreadsheet\Reader\Csv;
@@ -354,9 +355,10 @@ class InviteService extends BaseService
                     app_exception('员工状态异常,请联系管理员');
                 }
             }
+            $empInfo = $this->empModel->get($row['id']);
 
             //初始化正式工
-            $empData = (new Manager())->initInsert($this->empModel->get($row['id']), true);
+            $empData = (new Manager())->initInsert($empInfo, true);
             if (empty($empData['data'])) {
                 app_exception($empData['errorMessage']);
             }
@@ -375,6 +377,10 @@ class InviteService extends BaseService
             if ($result !== false) {
                 //旧系统同步员工数据
                 $rs1 = $this->addOldEmp($emp2);
+                //住宿通知
+                if ($empInfo['transport'] == '住宿') {
+                    $rs2 = $this->addCheckin($params, $empInfo['org_id']);
+                }
                 return $idCard;
             } else {
                 app_exception($row->getError());
@@ -483,6 +489,20 @@ class InviteService extends BaseService
             ->table('fa_employee')
             ->insert($empNew);
 
+        return true;
+    }
+
+    public function addCheckin(array $empInfo, string $orgId)
+    {
+        $data = [
+            'empNo' => $empInfo['emp_id'],
+            'orgId' => $orgId,
+            'beginTime' => strtotime($empInfo['kq_date']) * 1000,
+            'endTime' => '',
+            'roomType' => '',
+        ];
+
+        $rs = Base::toCheckin($data, $orgId);
         return true;
     }
 
