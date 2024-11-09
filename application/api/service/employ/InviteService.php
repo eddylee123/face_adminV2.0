@@ -79,16 +79,16 @@ class InviteService extends BaseService
             $object->where('sex', $param['sex']);
         }
         if (!empty($param['come_start'])) {
-            $object->where("come_date", '>=', $param['come_start']);
+            $object->where("come_date", '>=', format_time($param['come_start']));
         }
         if (!empty($param['come_end'])) {
-            $object->where("come_date", '<=', $param['come_end']);
+            $object->where("come_date", '<=', format_time($param['come_end']));
         }
         if (!empty($param['kq_start'])) {
-            $object->where("kq_date", '>=', $param['kq_start']);
+            $object->where("kq_date", '>=', format_time($param['kq_start']));
         }
         if (!empty($param['kq_end'])) {
-            $object->where("kq_date", '<=', $param['kq_end']);
+            $object->where("kq_date", '<=', format_time($param['kq_end']));
         }
         if (!empty($param['exam_start'])) {
             $rsExam = $this->examModel
