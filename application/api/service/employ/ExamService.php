@@ -214,7 +214,7 @@ class ExamService extends BaseService
 
                 $data['emp_id_2'] = $emp_id_2;
                 $data['status'] = $state == '合格' ? 1 : 2;
-var_dump($data);exit();
+
                 //更新体检信息
                 $data['create_time'] = $time;
                 $res2 = $this->examModel->insert($data);
