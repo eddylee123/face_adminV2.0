@@ -30,7 +30,7 @@ class ExamService extends BaseService
     public function examList(array $param)
     {
         $object = $this->examModel
-            ->field('username,age,id_card,tel,sex,create_id,delete_time,update_time', true);
+            ->field('username,id_card,tel,sex,create_id,delete_time,update_time', true);
 
         if (!empty($param['emp_id'])) {
             $object->where('emp_id','like', '%'.$param['emp_id'].'%');
@@ -163,7 +163,7 @@ class ExamService extends BaseService
         for ($currentRow = 3; $currentRow <= $allRow; $currentRow++) {
             $cert_number = trim($currentSheet->getCellByColumnAndRow(1, $currentRow)->getValue());
             $username = trim($currentSheet->getCellByColumnAndRow(2, $currentRow)->getValue());
-            $age = trim($currentSheet->getCellByColumnAndRow(3, $currentRow)->getValue());
+//            $age = trim($currentSheet->getCellByColumnAndRow(3, $currentRow)->getValue());
             $id_card = trim($currentSheet->getCellByColumnAndRow(4, $currentRow)->getValue());
             $tel = trim($currentSheet->getCellByColumnAndRow(5, $currentRow)->getValue());
             $sex = trim($currentSheet->getCellByColumnAndRow(6, $currentRow)->getValue());
@@ -196,7 +196,7 @@ class ExamService extends BaseService
                 if ($status == $endExam['status']) continue;
             }
 
-            $data = compact('username','age','id_card','tel','sex','cert_number',
+            $data = compact('username','id_card','tel','sex','cert_number',
                 'exam_date','cert_date','cert_validity','remark','re_exam','state');
             $all++;
 
@@ -214,7 +214,7 @@ class ExamService extends BaseService
 
                 $data['emp_id_2'] = $emp_id_2;
                 $data['status'] = $state == '合格' ? 1 : 2;
-
+var_dump($data);exit();
                 //更新体检信息
                 $data['create_time'] = $time;
                 $res2 = $this->examModel->insert($data);
