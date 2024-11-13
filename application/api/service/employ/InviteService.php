@@ -51,8 +51,7 @@ class InviteService extends BaseService
         $object = $this->empModel
             ->field('emp_id_3,card_id,card_id_enc', true)
             ->where('org_id', $orgId)
-            ->where('status', 'egt' , 0)
-            ->where('status', '<>' , 21);
+            ->where('status', 'egt' , 0);
 
         if (!empty($param['emp_id'])) {
             $object->where('emp_id','like', '%'.$param['emp_id'].'%');
