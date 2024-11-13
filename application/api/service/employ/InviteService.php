@@ -11,6 +11,7 @@ use app\admin\model\EmpImg;
 use app\admin\model\Employee;
 use app\admin\model\Manager;
 use app\api\library\Base;
+use app\api\library\constant\ErrConstant;
 use app\api\service\api\CommonService;
 use app\api\service\BaseService;
 use PhpOffice\PhpSpreadsheet\Reader\Csv;
@@ -343,19 +344,13 @@ class InviteService extends BaseService
                 ->order('id', 'desc')
                 ->find();
             if (!$row) {
-                app_exception('员工暂无法报道，请核对员工状态');
+                app_exception('员工未报名');
             }
             if (!in_array($row['status'], [3])){
-                if ($row['status'] == 1) {
-                    app_exception('员工未拍照，无法报道');
-                } elseif ($row['status'] == 2) {
-                    app_exception('体检结果未出，无法报道');
-                } elseif ($row['status'] == 4) {
-                    app_exception('员工已报道，请勿重复操作');
-                } else {
-                    app_exception('员工状态异常,请联系管理员');
-                }
+                $errMsg = ErrConstant::reportMsg;
+                app_exception($errMsg[$row['status']] ?? '员工状态异常,请联系管理员');
             }
+
             $empInfo = $this->empModel->get($row['id']);
 
             //初始化正式工
