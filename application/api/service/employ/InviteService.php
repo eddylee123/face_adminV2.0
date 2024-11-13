@@ -10,8 +10,13 @@ use app\admin\model\EmpFile;
 use app\admin\model\EmpImg;
 use app\admin\model\Employee;
 use app\admin\model\Manager;
+use app\api\library\Base;
+use app\api\library\constant\ErrConstant;
 use app\api\service\api\CommonService;
 use app\api\service\BaseService;
+use PhpOffice\PhpSpreadsheet\Reader\Csv;
+use PhpOffice\PhpSpreadsheet\Reader\Xls;
+use PhpOffice\PhpSpreadsheet\Reader\Xlsx;
 use think\Db;
 use think\Exception;
 
@@ -143,7 +148,7 @@ class InviteService extends BaseService
         try {
             $row = $this->empModel->where(['emp_id_2'=>$emp2])->find();
             if (!$row){
-                app_exception('数据不存在');
+                app_exception('报名信息不存在');
             }
             $params['is_new'] = 0;
 
@@ -222,7 +227,7 @@ class InviteService extends BaseService
     {
         //基础信息
         if (!$empInfo){
-            app_exception('数据不存在');
+            app_exception('报名信息不存在');
         }
 
         //人脸信息
@@ -251,13 +256,13 @@ class InviteService extends BaseService
             'kq_list' => [],
             'cs_list' => [],
         ];
-        $roleConf = ConfigService::instance()->levelList($orgId);
-        if ($empInfo['kq_level'] > 0) {
-            $role['kq_list'] = split_param($empInfo['kq_level'], $roleConf['kq_list']);
-        }
-        if ($empInfo['cs_level'] > 0) {
-            $role['cs_list'] = split_param($empInfo['cs_level'], $roleConf['cs_list']);
-        }
+//        $roleConf = ConfigService::instance()->levelList($orgId);
+//        if ($empInfo['kq_level'] > 0) {
+//            $role['kq_list'] = split_param($empInfo['kq_level'], $roleConf['kq_list']);
+//        }
+//        if ($empInfo['cs_level'] > 0) {
+//            $role['cs_list'] = split_param($empInfo['cs_level'], $roleConf['cs_list']);
+//        }
 
         //部门编码
         $deptList = $this->empModel->getDept($orgId);
@@ -279,7 +284,7 @@ class InviteService extends BaseService
         $emp2 = $params['emp_id_2'];
         $row = $this->empModel->where(['emp_id_2'=>$emp2])->find();
         if (!$row) {
-            app_exception('数据不存在');
+            app_exception('报名信息不存在');
         }
 
         $data = [
@@ -336,27 +341,31 @@ class InviteService extends BaseService
             $row = $this->empModel
                 ->field('id,status,org_id,emp_source,emp_name,emp_id_2')
                 ->where(['id_card'=>$idCard])
+                ->where('status','>', '0')
                 ->order('id', 'desc')
                 ->find();
             if (!$row) {
-                app_exception('数据不存在');
+                app_exception('员工未报名');
             }
-            if (!in_array($row['status'], [2,3])){
-                app_exception('当前员工暂无法报道，请确认状态后再试~');
+            if (!in_array($row['status'], [3])){
+                $errMsg = ErrConstant::reportMsg;
+                app_exception($errMsg[$row['status']] ?? '员工状态异常,请联系管理员');
             }
 
+            $empInfo = $this->empModel->get($row['id']);
+
             //初始化正式工
-            $empData = (new Manager())->initInsert($this->empModel->get($row['id']), true);
+            $empData = (new Manager())->initInsert($empInfo, true);
             if (empty($empData['data'])) {
                 app_exception($empData['errorMessage']);
             }
             //获取工号
             $params['emp_id'] = $empData['data'];
             //开启所有权限
-            $roleConf = ConfigService::instance()->levelList($row['org_id']);
-            $params['cs_level'] = array_sum(array_keys($roleConf['cs_list']));
-            $params['kq_level'] = array_sum(array_keys($roleConf['kq_list']));
-            $params['is_new'] = 0;
+//            $roleConf = ConfigService::instance()->levelList($row['org_id']);
+//            $params['cs_level'] = array_sum(array_keys($roleConf['cs_list']));
+//            $params['kq_level'] = array_sum(array_keys($roleConf['kq_list']));
+//            $params['is_new'] = 0;
             $params['status'] = 4;
             $params['kq_date'] = date('Y-m-d');
 
@@ -385,24 +394,26 @@ class InviteService extends BaseService
 
         if (!empty($list)) {
             $armyList = $this->empModel->getArmyList();
-            $emp2In = array_column($list, 'emp_id_2');
+            $emp2Str = "'".join("','", array_column($list, 'emp_id_2'))."'";
 
             //体检信息
-            $examArr = $this->examModel
-                ->field(['status','emp_id_2','cert_date','cert_validity','id'])
-                ->whereIn('emp_id_2', $emp2In)
-                ->order("id","desc")
-                ->distinct(true)
-                ->column('id,status,cert_date,cert_validity', 'emp_id_2');
+            $query1 = "SELECT id,emp_id_2,status,cert_date,cert_validity FROM fa_emp_exam WHERE (emp_id_2,id) IN (
+                SELECT emp_id_2,MAX(id) FROM fa_emp_exam WHERE emp_id_2 IN ($emp2Str) GROUP BY emp_id_2)";
+            $exam = Db::query($query1);
+            $examArr = array_group_by($exam, 'emp_id_2');
+
+            $introSource = $this->empModel->introSource();
 
             $data = [];
             foreach ($list as $v) {
                 $exam = '不合格';
                 $cert_date = $cert_validity = '';
+
                 if (!empty($examArr[$v['emp_id_2']])) {
-                    $exam = $examArr[$v['emp_id_2']]['status'] == 1 ? '合格' : '不合格';
-                    $cert_date = $examArr[$v['emp_id_2']]['cert_date'];
-                    $cert_validity = $examArr[$v['emp_id_2']]['cert_validity'];
+                    $examInfo = reset($examArr[$v['emp_id_2']]);
+                    $exam = $examInfo['status'] == 1 ? '合格' : '不合格';
+                    $cert_date = $examInfo['cert_date'];
+                    $cert_validity = $examInfo['cert_validity'];
                 }
 
                 $data[] = [
