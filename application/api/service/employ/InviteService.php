@@ -10,8 +10,13 @@ use app\admin\model\EmpFile;
 use app\admin\model\EmpImg;
 use app\admin\model\Employee;
 use app\admin\model\Manager;
+use app\api\library\Base;
+use app\api\library\constant\ErrConstant;
 use app\api\service\api\CommonService;
 use app\api\service\BaseService;
+use PhpOffice\PhpSpreadsheet\Reader\Csv;
+use PhpOffice\PhpSpreadsheet\Reader\Xls;
+use PhpOffice\PhpSpreadsheet\Reader\Xlsx;
 use think\Db;
 use think\Exception;
 
@@ -38,7 +43,7 @@ class InviteService extends BaseService
             ->order('status,create_time', 'asc')
             ->paginate(['list_rows' => $param['page_size'], 'page' => $param['page']])
             ->toArray();
-        
+
         return $list;
     }
 
@@ -47,8 +52,7 @@ class InviteService extends BaseService
         $object = $this->empModel
             ->field('emp_id_3,card_id,card_id_enc', true)
             ->where('org_id', $orgId)
-            ->where('status', 'egt' , 0)
-            ->where('status', '<>' , 21);
+            ->where('status', 'egt' , 0);
 
         if (!empty($param['emp_id'])) {
             $object->where('emp_id','like', '%'.$param['emp_id'].'%');
@@ -75,16 +79,16 @@ class InviteService extends BaseService
             $object->where('sex', $param['sex']);
         }
         if (!empty($param['come_start'])) {
-            $object->where("come_date", '>=', $param['come_start']);
+            $object->where("come_date", '>=', format_time($param['come_start']));
         }
         if (!empty($param['come_end'])) {
-            $object->where("come_date", '<=', $param['come_end']);
+            $object->where("come_date", '<=', format_time($param['come_end']));
         }
         if (!empty($param['kq_start'])) {
-            $object->where("kq_date", '>=', $param['kq_start']);
+            $object->where("kq_date", '>=', format_time($param['kq_start']));
         }
         if (!empty($param['kq_end'])) {
-            $object->where("kq_date", '<=', $param['kq_end']);
+            $object->where("kq_date", '<=', format_time($param['kq_end']));
         }
         if (!empty($param['exam_start'])) {
             $rsExam = $this->examModel
@@ -336,17 +340,21 @@ class InviteService extends BaseService
             $row = $this->empModel
                 ->field('id,status,org_id,emp_source,emp_name,emp_id_2')
                 ->where(['id_card'=>$idCard])
+                ->where('status','>', '0')
                 ->order('id', 'desc')
                 ->find();
             if (!$row) {
-                app_exception('数据不存在');
+                app_exception('员工未报名');
             }
-            if (!in_array($row['status'], [2,3])){
-                app_exception('当前员工暂无法报道，请确认状态后再试~');
+            if (!in_array($row['status'], [3])){
+                $errMsg = ErrConstant::reportMsg;
+                app_exception($errMsg[$row['status']] ?? '员工状态异常,请联系管理员');
             }
 
+            $empInfo = $this->empModel->get($row['id']);
+
             //初始化正式工
-            $empData = (new Manager())->initInsert($this->empModel->get($row['id']), true);
+            $empData = (new Manager())->initInsert($empInfo, true);
             if (empty($empData['data'])) {
                 app_exception($empData['errorMessage']);
             }
@@ -385,24 +393,26 @@ class InviteService extends BaseService
 
         if (!empty($list)) {
             $armyList = $this->empModel->getArmyList();
-            $emp2In = array_column($list, 'emp_id_2');
+            $emp2Str = "'".join("','", array_column($list, 'emp_id_2'))."'";
 
             //体检信息
-            $examArr = $this->examModel
-                ->field(['status','emp_id_2','cert_date','cert_validity','id'])
-                ->whereIn('emp_id_2', $emp2In)
-                ->order("id","desc")
-                ->distinct(true)
-                ->column('id,status,cert_date,cert_validity', 'emp_id_2');
+            $query1 = "SELECT id,emp_id_2,status,cert_date,cert_validity FROM fa_emp_exam WHERE (emp_id_2,id) IN (
+                SELECT emp_id_2,MAX(id) FROM fa_emp_exam WHERE emp_id_2 IN ($emp2Str) GROUP BY emp_id_2)";
+            $exam = Db::query($query1);
+            $examArr = array_group_by($exam, 'emp_id_2');
+
+            $introSource = $this->empModel->introSource();
 
             $data = [];
             foreach ($list as $v) {
                 $exam = '不合格';
                 $cert_date = $cert_validity = '';
+
                 if (!empty($examArr[$v['emp_id_2']])) {
-                    $exam = $examArr[$v['emp_id_2']]['status'] == 1 ? '合格' : '不合格';
-                    $cert_date = $examArr[$v['emp_id_2']]['cert_date'];
-                    $cert_validity = $examArr[$v['emp_id_2']]['cert_validity'];
+                    $examInfo = reset($examArr[$v['emp_id_2']]);
+                    $exam = $examInfo['status'] == 1 ? '合格' : '不合格';
+                    $cert_date = $examInfo['cert_date'];
+                    $cert_validity = $examInfo['cert_validity'];
                 }
 
                 $data[] = [
@@ -471,5 +481,120 @@ class InviteService extends BaseService
             ->insert($empNew);
 
         return true;
+    }
+
+    public function addCheckin(array $empInfo, string $orgId)
+    {
+        $data = [
+            'empNo' => $empInfo['emp_id'],
+            'orgId' => $orgId,
+            'beginTime' => strtotime($empInfo['kq_date']) * 1000,
+            'endTime' => '',
+            'roomType' => '',
+        ];
+
+        $rs = Base::toCheckin($data, $orgId);
+        return true;
+    }
+
+    public function importEmp(string $file)
+    {
+        $filePath = CommonService::instance()->getObject($file);
+
+        if (!is_file($filePath)) {
+            app_exception('上传文件未找到');
+        }
+        //实例化reader
+        $ext = pathinfo($filePath, PATHINFO_EXTENSION);
+        if (!in_array($ext, ['csv', 'xls', 'xlsx'])) {
+            app_exception('未知的文件格式');
+        }
+        if ($ext === 'csv') {
+            $fileO = fopen($filePath, 'r');
+            $filePath = tempnam(sys_get_temp_dir(), 'import_csv');
+            $fp = fopen($filePath, "w");
+            $n = 0;
+            while ($line = fgets($fileO)) {
+                $line = rtrim($line, "\n\r\0");
+                $encoding = mb_detect_encoding($line, ['utf-8', 'gbk', 'latin1', 'big5']);
+                if ($encoding != 'utf-8') {
+                    $line = mb_convert_encoding($line, 'utf-8', $encoding);
+                }
+                if ($n == 0 || preg_match('/^".*"$/', $line)) {
+                    fwrite($fp, $line . "\n");
+                } else {
+                    fwrite($fp, '"' . str_replace(['"', ','], ['""', '","'], $line) . "\"\n");
+                }
+                $n++;
+            }
+            fclose($fileO) || fclose($fp);
+
+            $reader = new Csv();
+        } elseif ($ext === 'xls') {
+            $reader = new Xls();
+        } else {
+            $reader = new Xlsx();
+        }
+
+        //操作条数
+        $error = $success = $all = 0;
+
+        //加载文件
+        if (!$PHPExcel = $reader->load($filePath)) {
+            app_exception('未知的文件格式');
+        }
+        $currentSheet = $PHPExcel->getSheet(0);  //读取文件中的第一个工作表
+        $allRow = $currentSheet->getHighestRow(); //取得一共有多少行
+
+        $time = time();
+        $dataArr = $errArr = [];
+        for ($currentRow = 2; $currentRow <= $allRow; $currentRow++) {
+            $emp_name = trim($currentSheet->getCellByColumnAndRow(1, $currentRow)->getValue());
+            $id_card = trim($currentSheet->getCellByColumnAndRow(2, $currentRow)->getValue());
+            $tel = trim($currentSheet->getCellByColumnAndRow(3, $currentRow)->getValue());
+            $shoe = trim($currentSheet->getCellByColumnAndRow(4, $currentRow)->getValue());
+            $all++;
+
+            if (!is_id_number($id_card)) {
+                continue;
+            }
+
+            //判断去重
+            $is = $this->examModel
+                ->where(['id_card'=>$id_card])
+                ->where('status','=',0)
+                ->value('id');
+            if (!empty($is)) {
+                $errArr = compact('emp_name','id_card','tel','shoe');
+                $error++;
+                continue;
+            }
+
+            $status = 0;
+            $emp_id_2 = '';
+            $emp_source = '劳务工';
+            $dataArr[] = compact('emp_name','id_card','tel','shoe','status','emp_id_2','emp_source');
+            $success++;
+        }
+        if (!empty($dataArr)) {
+            $rs1 = $this->empModel->saveAll($dataArr);
+            if ($rs1 === false) {
+                app_exception('导入失败，请联系管理员');
+            }
+        }
+
+        //删除上传文件
+        unlink($filePath);
+
+        //导出失败记录
+        $errData = [];
+        if (!empty($errArr)) {
+            $header = ['姓名','身份证号','手机号','鞋码'];
+            $errData = CommonService::instance()->putExcel($header, $errArr, '导入失败记录');
+        }
+
+        $msg = sprintf("本次上传共%d条，成功%d条，失败%d条", $all, $success, $error);
+        return array_merge(['msg'=>$msg], $errData);
+
     }
 }
