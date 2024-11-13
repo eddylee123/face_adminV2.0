@@ -345,9 +345,11 @@ class InviteService extends BaseService
             if (!$row) {
                 app_exception('员工暂无法报道，请核对员工状态');
             }
-            if (!in_array($row['status'], [2,3])){
+            if (!in_array($row['status'], [3])){
                 if ($row['status'] == 1) {
                     app_exception('员工未拍照，无法报道');
+                } elseif ($row['status'] == 2) {
+                    app_exception('体检结果未出，无法报道');
                 } elseif ($row['status'] == 4) {
                     app_exception('员工已报道，请勿重复操作');
                 } else {
