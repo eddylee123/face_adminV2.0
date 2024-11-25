@@ -877,6 +877,8 @@ function format_time($timevalue)
         return date("Y-m-d", (($timevalue- 25569) * 3600 * 24));
     } elseif(strpos($timevalue,"/")) {
         return date("Y-m-d", strtotime($timevalue));
+    } elseif(strpos($timevalue,":")) {
+        return date("Y-m-d", strtotime($timevalue));
     } else {
         return $timevalue;
     }
