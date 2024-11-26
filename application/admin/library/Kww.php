@@ -154,7 +154,7 @@ class Kww
     {
         $header = self::header();
         if (Env::get('app.master')) {
-            $url = "https://hjhglpt.kwwict.com:18004/api/api/m/buckets/app/{$appId}/objects";
+            $url = "https://hjhglpt.kwwict.com:18004/api/m/buckets/app/{$appId}/objects";
         } else {
             $url = self::kww()."/api/m/buckets/app/{$appId}/objects";
         }
@@ -366,7 +366,7 @@ class Kww
     public static function getTmpNo($orgId)
     {
         if (Env::get('app.master')) {
-            $url = "http://10.254.30.73:9090/emp/tmpNo?baseNo=$orgId";
+            $url = "http://10.224.3.12:9090/emp/tmpNo?baseNo=$orgId";
         } else {
             $url = "http://10.254.30.36:8099/emp/tmpNo?baseNo=$orgId";
         }
@@ -392,7 +392,7 @@ class Kww
     public static function saveGetId($param)
     {
         if (Env::get('app.master')) {
-            $url = "http://10.254.30.73:9092/employee/info/save";
+            $url = "http://10.224.3.12:9092/employee/info/save";
         } else {
             $url = "http://10.254.30.59:8090/employee/info/save";
         }
