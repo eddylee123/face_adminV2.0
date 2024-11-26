@@ -69,7 +69,7 @@ class Kww
     public static function login()
     {
         if (Env::get('app.master')) {
-            $url = "http://10.254.30.50:8080/noauth/login";
+            $url = "https://daglpt.kwwict.com:18007/noauth/login";
         } else {
             $url = self::kww()."/api/noauth/login";
         }
@@ -96,7 +96,7 @@ class Kww
         Cookie::forever(BaseCache::kww_token, $tokenId);
 
         if (Env::get('app.master')) {
-            $url = "http://10.254.30.50:8080/w/dispatch";
+            $url = "https://daglpt.kwwict.com:18007/w/dispatch";
         } else {
             $url = self::kww() . "/api/w/dispatch";
         }
@@ -133,7 +133,7 @@ class Kww
         $goStr = urlencode(self::kww()."/".$go);
         $urlPar = urlencode(self::kww()."/api");
         if (Env::get('app.master')) {
-            $url = "http://10.254.30.50:8080/logout?go=$goStr&url=$urlPar";
+            $url = "https://daglpt.kwwict.com:18007/logout?go=$goStr&url=$urlPar";
         } else {
             $url = self::kww()."/api/logout?go=$goStr&url=$urlPar";
         }
@@ -154,7 +154,7 @@ class Kww
     {
         $header = self::header();
         if (Env::get('app.master')) {
-            $url = "https://blcglpt.kwwict.com:18013/api/api/m/buckets/app/{$appId}/objects";
+            $url = "https://daglpt.kwwict.com:18007/api/api/m/buckets/app/{$appId}/objects";
         } else {
             $url = self::kww()."/api/m/buckets/app/{$appId}/objects";
         }
@@ -188,7 +188,7 @@ class Kww
     {
         $header = self::header();
         if (Env::get('app.master')) {
-            $url = "https://blcglpt.kwwict.com:18013/api/w/dispatch";
+            $url = "https://daglpt.kwwict.com:18007/api/w/dispatch";
         } else {
             $url = self::kww() . "/api/w/dispatch";
         }
@@ -231,7 +231,7 @@ class Kww
     {
         $header = self::header();
         if (Env::get('app.master')) {
-            $url = "https://blcglpt.kwwict.com:18013/api/w/dispatch";
+            $url = "https://daglpt.kwwict.com:18007/api/w/dispatch";
         } else {
             $url = "http://220.168.154.86:18801/api/w/dispatch";
         }
@@ -265,7 +265,7 @@ class Kww
     {
         $header = self::header();
         if (Env::get('app.master')) {
-            $url = "https://blcglpt.kwwict.com:18013/api/w/dispatch";
+            $url = "https://daglpt.kwwict.com:18007/api/w/dispatch";
         } else {
             $url = "http://220.168.154.86:18801/api/w/dispatch";
         }
@@ -301,7 +301,7 @@ class Kww
     {
         $header = self::header();
         if (Env::get('app.master')) {
-            $url = "https://blcglpt.kwwict.com:18013/api/w/dispatch";
+            $url = "https://daglpt.kwwict.com:18007/api/w/dispatch";
         } else {
             $url = "https://kwwhrp.kwwict.com:18801/api/w/dispatch";
         }
@@ -332,7 +332,7 @@ class Kww
     {
         $header = self::header();
         if (Env::get('app.master')) {
-            $url = "https://blcglpt.kwwict.com:18013/api/api/w/dispatch";
+            $url = "https://daglpt.kwwict.com:18007/api/api/w/dispatch";
         } else {
             $url = self::kww() . "/api/w/dispatch";
         }
@@ -366,7 +366,7 @@ class Kww
     public static function getTmpNo($orgId)
     {
         if (Env::get('app.master')) {
-            $url = "http://10.101.40.31:9090/emp/tmpNo?baseNo=$orgId";
+            $url = "http://10.109.0.11:9090/emp/tmpNo?baseNo=$orgId";
         } else {
             $url = "http://10.254.30.36:8099/emp/tmpNo?baseNo=$orgId";
         }
@@ -392,7 +392,7 @@ class Kww
     public static function saveGetId($param)
     {
         if (Env::get('app.master')) {
-            $url = "http://10.101.40.32:9092/employee/info/save";
+            $url = "http://10.109.0.12:9092/employee/info/save";
         } else {
             $url = "http://10.254.30.59:8090/employee/info/save";
         }
