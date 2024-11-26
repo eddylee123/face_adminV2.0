@@ -347,7 +347,7 @@ class InviteService extends BaseService
             if (!$row) {
                 app_exception('员工未报名');
             }
-            if (!in_array($row['status'], [3])){
+            if (!in_array($row['status'], [2,3])){
                 $errMsg = ErrConstant::reportMsg;
                 app_exception($errMsg[$row['status']] ?? '员工状态异常,请联系管理员');
             }
