@@ -10,7 +10,6 @@ use app\admin\model\EmpFile;
 use app\admin\model\EmpImg;
 use app\admin\model\Employee;
 use app\admin\model\Manager;
-use app\api\library\Base;
 use app\api\library\constant\ErrConstant;
 use app\api\service\api\CommonService;
 use app\api\service\BaseService;
@@ -80,16 +79,16 @@ class InviteService extends BaseService
             $object->where('sex', $param['sex']);
         }
         if (!empty($param['come_start'])) {
-            $object->where("come_date", '>=', $param['come_start']);
+            $object->where("come_date", '>=', format_time($param['come_start']));
         }
         if (!empty($param['come_end'])) {
-            $object->where("come_date", '<=', $param['come_end']);
+            $object->where("come_date", '<=', format_time($param['come_end']));
         }
         if (!empty($param['kq_start'])) {
-            $object->where("kq_date", '>=', $param['kq_start']);
+            $object->where("kq_date", '>=', format_time($param['kq_start']));
         }
         if (!empty($param['kq_end'])) {
-            $object->where("kq_date", '<=', $param['kq_end']);
+            $object->where("kq_date", '<=', format_time($param['kq_end']));
         }
         if (!empty($param['exam_start'])) {
             $rsExam = $this->examModel
