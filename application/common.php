@@ -845,6 +845,9 @@ function str_trim($str, $char = ',')
 
 function get_age($birthday)
 {
+    if (strpos('-', $birthday) === false) {
+        $birthday = date('Y-m-d', strtotime($birthday));
+    }
     list($year, $month, $day) = explode("-", $birthday);
     $year_diff = date("Y") - $year;
     $month_diff = date("m") - $month;
