@@ -130,6 +130,10 @@ class InviteService extends BaseService
             //更新操作步骤
             $params['status'] = 1;
             $params['org_id'] = $orgId;
+            //生日
+            if (strpos('-', $params['birthday']) === false) {
+                $params['birthday'] = date('Y-m-d', strtotime($params['birthday']));
+            }
 
             $result = $this->empModel->insert($params);
             if ($result === false) {
