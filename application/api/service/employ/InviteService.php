@@ -60,7 +60,7 @@ class InviteService extends BaseService
         if (!empty($param['emp_id_2'])) {
             $object->where('emp_id_2','like', '%'.$param['emp_id_2'].'%');
         }
-        if (!empty($param['status'])) {
+        if (is_numeric($param['status'])) {
             $object->where('status', $param['status']);
         }
         if (!empty($param['emp_name'])) {
