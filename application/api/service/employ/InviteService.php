@@ -135,7 +135,7 @@ class InviteService extends BaseService
                 $params['birthday'] = date('Y-m-d', strtotime($params['birthday']));
             }
 
-            $result = $this->empModel->insert($params);
+            $result = $this->empModel->allowField(true)->insert($params);
             if ($result === false) {
                 app_exception('操作失败，请稍后再试');
             }
@@ -155,7 +155,7 @@ class InviteService extends BaseService
             }
             $params['is_new'] = 0;
 
-            $result = $row->save($params);
+            $result = $row->allowField(true)->save($params);
             if ($result === false) {
                 app_exception('操作失败，请稍后再试');
             }
