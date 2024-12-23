@@ -99,7 +99,8 @@ class Manager extends Model
             'marriageStatus' => $this->getMarry($info['marry']),
             'orgId' => $info['org_id'],
             'deptId' => $info['dept_id'],
-            'status' => 'FORMAL',
+//            'status' => 'FORMAL',
+            'status' => 'ON_TRIAL', //报道后为试用期
             'empType' => $info['emp_source'] == '合同工' ? '正式工' : $info['emp_source'],
             'storage' => true,
             'seqId' => 1,
