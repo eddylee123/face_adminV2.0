@@ -134,7 +134,7 @@ class InviteService extends BaseService
             if (strpos('-', $params['birthday']) === false) {
                 $params['birthday'] = date('Y-m-d', strtotime($params['birthday']));
             }
-
+            unset($params['intro_source']);
             $result = $this->empModel->allowField(true)->insert($params);
             if ($result === false) {
                 app_exception('操作失败，请稍后再试');
