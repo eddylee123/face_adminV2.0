@@ -365,11 +365,7 @@ class Kww
      */
     public static function getTmpNo($orgId)
     {
-        if (Env::get('app.master')) {
-            $url = "http://10.249.0.11:9090/emp/tmpNo?baseNo=$orgId";
-        } else {
-            $url = "http://10.254.30.36:8085/emp/tmpNo?baseNo=$orgId";
-        }
+        $url = "http://10.249.0.11:9090/emp/tmpNo?baseNo=$orgId";
         $rs = Http::get($url);
 
         $tmpNo = '';
@@ -391,11 +387,7 @@ class Kww
      */
     public static function saveGetId($param)
     {
-        if (Env::get('app.master')) {
-            $url = "http://10.249.0.12:9092/employee/info/save";
-        } else {
-            $url = "http://10.254.30.59:8090/employee/info/save";
-        }
+        $url = "http://10.249.0.12:9092/employee/info/save";
         $body = [
             "service" => "employee.info.save",
             "version" => "1.0.0",
@@ -418,21 +410,19 @@ class Kww
      * DateTime: 2024/12/23 16:42
      */public static function blacklist($param)
     {
-        if (Env::get('app.master')) {
-            $url = "http://10.249.0.12:9092/employee/blacklist/page";
-        } else {
-            $url = "http://10.254.30.59:8090/employee/blacklist/page";
-        }
+        $url = "http://10.249.0.12:9092/employee/blacklist/page";
         $body = [
             "service" => "employee.blacklist.page",
             "version" => "1.0.0",
             "data" => json_encode($param)
         ];
         $rs = curl_request($url, 'POST', $body);
-
         $data = [];
         if ($rs) {
             $data = json_decode($rs, true);
+            if (isset($data['data'])) {
+                $data = json_decode($data['data'], true);
+            }
         }
 
         return $data;

@@ -5,6 +5,7 @@ namespace app\api\service\employ;
 
 
 use app\admin\library\Hro;
+use app\admin\library\Kww;
 use app\admin\model\EmpExam;
 use app\admin\model\EmpFile;
 use app\admin\model\EmpImg;
@@ -118,11 +119,16 @@ class InviteService extends BaseService
             if ($exist) {
                 app_exception('员工信息已存在，请勿重复注册');
             }
-            //旧数据比对
-            $rs = Hro::checkEmpStatus($params['id_card'], $params['id_date'], $params['id_validity']);
-            if (!in_array($rs['code'], [100, 200])) {
-                app_exception($rs['msg']);
+            //黑名单查询
+            $blackData = Kww::blacklist(['no'=>$params['id_card']]);
+            if ($blackData['total'] > 0) {
+                app_exception('该身份证在黑名单中，无法报名');
             }
+            //旧数据比对
+//            $rs = Hro::checkEmpStatus($params['id_card'], $params['id_date'], $params['id_validity']);
+//            if (!in_array($rs['code'], [100, 200])) {
+//                app_exception($rs['msg']);
+//            }
             //生成临时工号
             $params['emp_id_2'] = $this->empModel->getTempId($orgId);
             //长期身份证设置失效日期
