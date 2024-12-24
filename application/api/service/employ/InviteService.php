@@ -366,11 +366,6 @@ class InviteService extends BaseService
             }
             //获取工号
             $params['emp_id'] = $empData['data'];
-            //开启所有权限
-            $roleConf = ConfigService::instance()->levelList($row['org_id']);
-            $params['cs_level'] = array_sum(array_keys($roleConf['cs_list']));
-            $params['kq_level'] = array_sum(array_keys($roleConf['kq_list']));
-            $params['is_new'] = 0;
             $params['status'] = 4;
             $params['kq_date'] = date('Y-m-d');
 
@@ -380,9 +375,9 @@ class InviteService extends BaseService
                 //旧系统同步员工数据
                 $rs1 = $this->addOldEmp($emp2);
                 //住宿通知
-                if ($empInfo['transport'] == '住宿') {
-                    $rs2 = $this->addCheckin($params, $empInfo['org_id']);
-                }
+//                if ($empInfo['transport'] == '住宿') {
+//                    $rs2 = $this->addCheckin($params, $empInfo['org_id']);
+//                }
                 return $idCard;
             } else {
                 app_exception($row->getError());
