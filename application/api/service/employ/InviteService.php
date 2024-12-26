@@ -383,24 +383,26 @@ class InviteService extends BaseService
 
         if (!empty($list)) {
             $armyList = $this->empModel->getArmyList();
-            $emp2In = array_column($list, 'emp_id_2');
+            $emp2Str = "'".join("','", array_column($list, 'emp_id_2'))."'";
 
             //体检信息
-            $examArr = $this->examModel
-                ->field(['status','emp_id_2','cert_date','cert_validity','id'])
-                ->whereIn('emp_id_2', $emp2In)
-                ->order("id","desc")
-                ->distinct(true)
-                ->column('id,status,cert_date,cert_validity', 'emp_id_2');
+            $query1 = "SELECT id,emp_id_2,status,cert_date,cert_validity FROM fa_emp_exam WHERE (emp_id_2,id) IN (
+                SELECT emp_id_2,MAX(id) FROM fa_emp_exam WHERE emp_id_2 IN ($emp2Str) GROUP BY emp_id_2)";
+            $exam = Db::query($query1);
+            $examArr = array_group_by($exam, 'emp_id_2');
+
+            $introSource = $this->empModel->introSource();
 
             $data = [];
             foreach ($list as $v) {
                 $exam = '不合格';
                 $cert_date = $cert_validity = '';
+
                 if (!empty($examArr[$v['emp_id_2']])) {
-                    $exam = $examArr[$v['emp_id_2']]['status'] == 1 ? '合格' : '不合格';
-                    $cert_date = $examArr[$v['emp_id_2']]['cert_date'];
-                    $cert_validity = $examArr[$v['emp_id_2']]['cert_validity'];
+                    $examInfo = reset($examArr[$v['emp_id_2']]);
+                    $exam = $examInfo['status'] == 1 ? '合格' : '不合格';
+                    $cert_date = $examInfo['cert_date'];
+                    $cert_validity = $examInfo['cert_validity'];
                 }
 
                 $data[] = [
