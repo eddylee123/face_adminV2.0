@@ -401,8 +401,6 @@ class InviteService extends BaseService
             $exam = Db::query($query1);
             $examArr = array_group_by($exam, 'emp_id_2');
 
-            $introSource = $this->empModel->introSource();
-
             $data = [];
             foreach ($list as $v) {
                 $exam = '不合格';
