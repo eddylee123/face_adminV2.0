@@ -366,7 +366,7 @@ class Kww
     public static function getTmpNo($orgId)
     {
         if (Env::get('app.master')) {
-            $url = "http://10.245.0.12:9090/emp/tmpNo?baseNo=$orgId";
+            $url = "http://10.245.0.10:9090/emp/tmpNo?baseNo=$orgId";
         } else {
             $url = "http://10.254.30.36:8099/emp/tmpNo?baseNo=$orgId";
         }
@@ -392,7 +392,7 @@ class Kww
     public static function saveGetId($param)
     {
         if (Env::get('app.master')) {
-            $url = "http://10.245.0.12:9092/employee/info/save";
+            $url = "http://10.245.0.11:9092/employee/info/save";
         } else {
             $url = "http://10.254.30.59:8090/employee/info/save";
         }
@@ -401,7 +401,7 @@ class Kww
             "version" => "1.0.0",
             "data" => json_encode($param)
         ];
-        $rs = curl_request($url, 'POST', $body);var_dump($rs);exit();
+        $rs = curl_request($url, 'POST', $body);
 
         $data = [];
         if ($rs) {
