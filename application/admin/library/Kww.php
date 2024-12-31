@@ -13,8 +13,6 @@ use traits\controller\Jump;
 
 class Kww
 {
-//    const kww = "https://kwwhrp.kwwict.com:10213";    //生产
-//    const hrNewApi = "https://10.254.30.36:8801";    //测试
 
     const marryList = [
         'MARRIED'=>'已婚',
@@ -44,6 +42,9 @@ class Kww
         '13' => '14',
     ];
 
+    const baseUrl1 = "http://10.245.0.10:9090";
+    const baseUrl2 = "http://10.245.0.11:9092";
+
     public static function kww()
     {
         return Request::instance()->domain();
@@ -59,29 +60,6 @@ class Kww
         $tokenId = self::token();
 
         return ["Tokenid: $tokenId"];
-    }
-
-    /**
-     * 登录
-     * @return bool
-     * DateTime: 2024-02-25 17:08
-     */
-    public static function login()
-    {
-        if (Env::get('app.master')) {
-            $url = "http://10.254.30.50:8080/noauth/login";
-        } else {
-            $url = self::kww()."/api/noauth/login";
-        }
-
-        $body = [
-            "url" =>  self::kww()."/api",
-            "go" => self::kww()."/index/login2",
-        ];
-
-        $rs = curl_request($url, 'POST', $body);
-        header("Location: ".$rs);
-        return true;
     }
 
     /**
@@ -122,56 +100,6 @@ class Kww
         return $data;
     }
 
-    /**
-     * 登出
-     * @param $go
-     * @return bool
-     * DateTime: 2024-02-25 17:07
-     */
-    public static function logout($go)
-    {
-        $goStr = urlencode(self::kww()."/".$go);
-        $urlPar = urlencode(self::kww()."/api");
-        if (Env::get('app.master')) {
-            $url = "http://10.254.30.50:8080/logout?go=$goStr&url=$urlPar";
-        } else {
-            $url = self::kww()."/api/logout?go=$goStr&url=$urlPar";
-        }
-
-        header("Location: ".$url);
-
-        return $url;
-    }
-
-    /**
-     * 文件上传
-     * @param $appId
-     * @param $file
-     * @return array|bool|mixed
-     * DateTime: 2024-02-25 17:07
-     */
-    public static function uploadFile($appId, $file)
-    {
-        $header = self::header();
-        if (Env::get('app.master')) {
-            $url = "​https://jkqglpt.kwwict.com:18003/api/api/m/buckets/app/{$appId}/objects";
-        } else {
-            $url = self::kww()."/api/m/buckets/app/{$appId}/objects";
-        }
-
-        $body = [
-            "file" => file_get_contents($file),
-        ];
-
-        $rs = curl_request($url, 'POST', $body, $header, false);;
-
-        $data = [];
-        if ($rs) {
-            $data = json_decode($rs, true);
-        }
-
-        return $data;
-    }
 
     /**
      * 人脸照片上传
@@ -365,11 +293,7 @@ class Kww
      */
     public static function getTmpNo($orgId)
     {
-        if (Env::get('app.master')) {
-            $url = "http://10.245.0.10:9090/emp/tmpNo?baseNo=$orgId";
-        } else {
-            $url = "http://10.254.30.36:8099/emp/tmpNo?baseNo=$orgId";
-        }
+        $url = self::baseUrl1."/emp/tmpNo?baseNo=$orgId";
         $rs = Http::get($url);
 
         $tmpNo = '';
@@ -384,20 +308,40 @@ class Kww
     }
 
     /**
-     * 新增获取工号
+     * 报道新增获取工号
      * @param $param
      * @return array|mixed
      * DateTime: 2024-06-04 15:42
      */
     public static function saveGetId($param)
     {
-        if (Env::get('app.master')) {
-            $url = "http://10.245.0.11:9092/employee/info/save";
-        } else {
-            $url = "http://10.254.30.59:8090/employee/info/save";
-        }
+        $url = self::baseUrl2."/employee/info/save";
         $body = [
             "service" => "employee.info.save",
+            "version" => "1.0.0",
+            "data" => json_encode($param)
+        ];
+        $rs = curl_request($url, 'POST', $body);
+
+        $data = [];
+        if ($rs) {
+            $data = json_decode($rs, true);
+        }
+
+        return $data;
+    }
+
+    /**
+     * 是否再次入职
+     * @param $param
+     * @return array|mixed
+     * DateTime: 2024/12/31 16:25
+     */
+    public static function getBaseInfo($param)
+    {
+        $url = self::baseUrl2."/employee/info/get";
+        $body = [
+            "service" => "employee.info.get",
             "version" => "1.0.0",
             "data" => json_encode($param)
         ];
