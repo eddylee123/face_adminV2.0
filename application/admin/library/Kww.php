@@ -350,6 +350,9 @@ class Kww
         $data = [];
         if ($rs) {
             $data = json_decode($rs, true);
+            if (isset($data['data']))  {
+                $data['data'] = json_decode($data['data'], true);
+            }
         }
 
         return $data;

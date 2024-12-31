@@ -5,6 +5,7 @@ namespace app\api\service\employ;
 
 
 use app\admin\library\Hro;
+use app\admin\library\Kww;
 use app\admin\model\EmpExam;
 use app\admin\model\EmpFile;
 use app\admin\model\EmpImg;
@@ -130,6 +131,11 @@ class InviteService extends BaseService
             //更新操作步骤
             $params['status'] = 1;
             $params['org_id'] = $orgId;
+            //再入职查询
+            $entryData = Kww::getBaseInfo(['idCard'=>$params['id_card']]);
+            if (!empty($entryData['data'])) {
+                $params['entry_data'] = $entryData['data']['empNum'] ?? '';
+            }
 
             $result = $this->empModel->insert($params);
             if ($result === false) {
@@ -427,6 +433,7 @@ class InviteService extends BaseService
                     $v['urgency_relation'],
                     $v['shoe'],
                     $v['marry'],
+                    $v['id_date'],
                     $v['id_validity'],
                     $v['education'],
                     $v['emp_source'],
@@ -435,16 +442,19 @@ class InviteService extends BaseService
                     $v['position'],
                     $v['intro_name'],
                     $v['intro_emp_id'],
-                    $v['remark'],
+                    !empty($v['entry_data']) ? '有口味王工作经验' : '',
                     $v['serv_company'],
                     $cert_date,
                     $cert_validity,
-                    $armyList[$v['army']]
+                    $armyList[$v['army']],
+                    $v['contract_date'],
+                    $v['contract_validate'],
+                    $v['remark'],
                 ];
             }
             //上传excel
-            $header = ['工号','姓名','性别','身份证号码','身份证住址','年龄','电话','民族','紧急联系人','紧急联系人电话','与本人关系','鞋码','婚否','身份证有效期',
-                '学历','员工类型','体检结果','临时工号','意向岗位','介绍人','介绍人工号','口味王工作经验','劳务公司','健康证日期','健康证结束日期','是否退伍'];
+            $header = ['工号','姓名','性别','身份证号码','身份证住址','年龄','电话','民族','紧急联系人','紧急联系人电话','与本人关系','鞋码','婚否','身份证发证日期','身份证失效日期',
+                '学历','员工类型','体检结果','临时工号','意向岗位','介绍人','介绍人工号','口味王工作经验','劳务公司','健康证日期','健康证结束日期','是否退伍','合同签订日期','合同到期日期','备注'];
             return CommonService::instance()->putExcel($header, $data, '招聘人员');
         }
     }
