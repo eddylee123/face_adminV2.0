@@ -17,7 +17,7 @@ class NormalService extends BaseService
     {
         $emp = $this->empModel->where('emp_id',$empNo)->find();
         if (empty($emp)) {
-            app_exception('报名信息不存在');
+            return ['msg'=>'处理成功'];
         }
         $rs = $emp->delete();
         if ($rs === false) {
