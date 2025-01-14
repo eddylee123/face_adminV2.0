@@ -122,7 +122,7 @@ class InviteService extends BaseService
             //黑名单查询
             $blackData = Kww::blacklist(['no'=>$params['id_card']]);
             if ($blackData['total'] > 0) {
-                app_exception('该身份证在黑名单中，无法报名');
+                app_exception('黑名单用户，暂无法报名');
             }
             //旧数据比对
 //            $rs = Hro::checkEmpStatus($params['id_card'], $params['id_date'], $params['id_validity']);
@@ -321,6 +321,11 @@ class InviteService extends BaseService
                 ->find();
             if (empty($row)) {
                 app_exception('该身份证号暂无报名信息，请核对后再试');
+            }
+            //黑名单查询
+            $blackData = Kww::blacklist(['no'=>$idCard]);
+            if ($blackData['total'] > 0) {
+                app_exception('黑名单用户，暂无法报名');
             }
             if (empty($row['come_date'])) $row['come_date'] = date('Y-m-d');
             if (!empty($orgId)) {
