@@ -155,6 +155,13 @@ class InviteService extends BaseService
             if (!$row){
                 app_exception('数据不存在');
             }
+            if ($row['status'] == 0) {
+                //黑名单查询
+                $blackData = Kww::blacklist(['no'=>$row['id_card']]);
+                if ($blackData['total'] > 0) {
+                    app_exception('黑名单用户，暂无法报名');
+                }
+            }
             $params['is_new'] = 0;
 
             $result = $row->save($params);
