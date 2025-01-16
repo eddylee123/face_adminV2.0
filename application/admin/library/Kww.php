@@ -44,6 +44,7 @@ class Kww
 
     const baseUrl1 = "http://10.241.0.11:9090";
     const baseUrl2 = "http://10.241.0.12:9092";
+    const httpUrl = "http://tjglpt.kwwict.com:18005";
 
     public static function kww()
     {
@@ -116,7 +117,7 @@ class Kww
     {
         $header = self::header();
         if (Env::get('app.master')) {
-            $url = "https://jkqglpt.kwwict.com:18003/api/w/dispatch";
+            $url = self::httpUrl."/api/w/dispatch";
         } else {
             $url = self::kww() . "/api/w/dispatch";
         }
@@ -159,7 +160,7 @@ class Kww
     {
         $header = self::header();
         if (Env::get('app.master')) {
-            $url = "https://jkqglpt.kwwict.com:18003/api/w/dispatch";
+            $url = self::httpUrl."/api/w/dispatch";
         } else {
             $url = "http://220.168.154.86:18801/api/w/dispatch";
         }
@@ -193,7 +194,7 @@ class Kww
     {
         $header = self::header();
         if (Env::get('app.master')) {
-            $url = "https://jkqglpt.kwwict.com:18003/api/w/dispatch";
+            $url = self::httpUrl."/api/w/dispatch";
         } else {
             $url = "http://220.168.154.86:18801/api/w/dispatch";
         }
@@ -229,7 +230,7 @@ class Kww
     {
         $header = self::header();
         if (Env::get('app.master')) {
-            $url = "https://jkqglpt.kwwict.com:18003/api/w/dispatch";
+            $url = self::httpUrl."/api/w/dispatch";
         } else {
             $url = "https://kwwhrp.kwwict.com:18801/api/w/dispatch";
         }
@@ -260,7 +261,7 @@ class Kww
     {
         $header = self::header();
         if (Env::get('app.master')) {
-            $url = "https://jkqglpt.kwwict.com:18003/api/api/w/dispatch";
+            $url = self::httpUrl."/api/api/w/dispatch";
         } else {
             $url = self::kww() . "/api/w/dispatch";
         }
