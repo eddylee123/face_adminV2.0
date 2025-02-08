@@ -120,4 +120,18 @@ class Handle
         return $otherArr;
     }
 
+    /**
+     * 清除报名数据
+     * @return true
+     * DateTime: 2025/2/8 11:55
+     */
+    public static function clearSign()
+    {
+       (new Employee())
+           ->where('status','=',4)
+           ->where('kq_date','<',date('Y-m-d', strtotime('-1 month')))
+           ->update(['delete_time'=>time()]);
+        return true;
+    }
+
 }

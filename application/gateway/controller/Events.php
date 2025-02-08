@@ -18,7 +18,8 @@ class Events
     public static function onWorkerStart($worker)
     {
         new Crontab('0 1 0 * * *', function (){
-            Handle::notice();
+            Handle::clearSign();
+//            echo date('Y-m-d H:i:s')."\n";
         });
     }
 
@@ -39,41 +40,41 @@ class Events
      */
     public static function onMessage($client_id, $reqData)
     {
-        if (Env::get('app.debug') == true) {
-            echo $reqData.PHP_EOL;
-        }
-
-        $info = json_decode($reqData, true);
-        //数据格式验证
-        if (!is_array($info)) {
-            Gateway::sendToClient($client_id, json_encode(output(3, '数据格式有误')));
-            return false;
-        }
-
-        if (!empty($info['device_code'])) {
-            $device_code = $info['device_code'];
-            //绑定设备ip
-            if(Gateway::isUidOnline($device_code) == 0){
-                [$org, $device] = explode('_', $device_code);
-                Gateway::bindUid($client_id, $device_code);
-                //加入基地分组
-                Gateway::joinGroup($client_id, strval($org));
-
-                Gateway::sendToClient($client_id, json_encode(output(200, '设备绑定成功')));
-                return true;
-            }
-        }
-
-        if($info['code'] == 300) {
-            //暂存
-            $device_code = Gateway::getUidByClientId($client_id);
-            if (empty(SocketCache::gets($device_code))) {
-                SocketCache::sets($device_code, json_encode($info['data']));
-            }
-        }
-
-        Gateway::sendToClient($client_id, json_encode(output(200, '设备正常')));
-        return true;
+//        if (Env::get('app.debug') == true) {
+//            echo $reqData.PHP_EOL;
+//        }
+//
+//        $info = json_decode($reqData, true);
+//        //数据格式验证
+//        if (!is_array($info)) {
+//            Gateway::sendToClient($client_id, json_encode(output(3, '数据格式有误')));
+//            return false;
+//        }
+//
+//        if (!empty($info['device_code'])) {
+//            $device_code = $info['device_code'];
+//            //绑定设备ip
+//            if(Gateway::isUidOnline($device_code) == 0){
+//                [$org, $device] = explode('_', $device_code);
+//                Gateway::bindUid($client_id, $device_code);
+//                //加入基地分组
+//                Gateway::joinGroup($client_id, strval($org));
+//
+//                Gateway::sendToClient($client_id, json_encode(output(200, '设备绑定成功')));
+//                return true;
+//            }
+//        }
+//
+//        if($info['code'] == 300) {
+//            //暂存
+//            $device_code = Gateway::getUidByClientId($client_id);
+//            if (empty(SocketCache::gets($device_code))) {
+//                SocketCache::sets($device_code, json_encode($info['data']));
+//            }
+//        }
+//
+//        Gateway::sendToClient($client_id, json_encode(output(200, '设备正常')));
+//        return true;
     }
 
 
@@ -107,20 +108,20 @@ class Events
      */
     public static function sendMessage($device_code, $reqData)
     {
-        include_once dirname(__FILE__) . '/../const.php';
-        Gateway::$registerAddress = GW_REGISTER_ADDRESS;
-        Gateway::$persistentConnection = false;
-
-        try {
-            if (Gateway::isUidOnline($device_code) == 0) {
-                return output(0, $device_code);
-            }
-            Gateway::sendToUid($device_code, json_encode($reqData, JSON_UNESCAPED_UNICODE));
-
-            return output(200);
-        } catch (Exception $e) {
-            return output(0);
-        }
+//        include_once dirname(__FILE__) . '/../const.php';
+//        Gateway::$registerAddress = GW_REGISTER_ADDRESS;
+//        Gateway::$persistentConnection = false;
+//
+//        try {
+//            if (Gateway::isUidOnline($device_code) == 0) {
+//                return output(0, $device_code);
+//            }
+//            Gateway::sendToUid($device_code, json_encode($reqData, JSON_UNESCAPED_UNICODE));
+//
+//            return output(200);
+//        } catch (Exception $e) {
+//            return output(0);
+//        }
 
     }
 
