@@ -446,7 +446,7 @@ class InviteService extends BaseService
                     $v['serv_company'],
                     $cert_date,
                     $cert_validity,
-                    $armyList[$v['army']],
+                    $armyList[$v['army']] ?? '',
                     $v['contract_date'],
                     $v['contract_validate'],
                     $v['remark'],
