@@ -481,6 +481,9 @@ class InviteService extends BaseService
         unset($empNew['sex_text']);
         unset($empNew['emp_source_text']);
         unset($empNew['marry_text']);
+        unset($empNew['edu_exp']);
+        unset($empNew['work_exp']);
+        unset($empNew['family_member']);
         $empNew = array_filter($empNew, function ($it) {
             return !empty($it);
         });
