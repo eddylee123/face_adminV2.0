@@ -127,7 +127,8 @@ class InviteService extends BaseService
             //生成临时工号
             $params['emp_id_2'] = $this->empModel->getTempId($orgId);
             //长期身份证设置失效日期
-            $params['id_validity'] == '长期' && $params['id_validity'] = '2099-01-01';
+            strpos($params['id_validity'], '长期') !== false
+            && $params['id_validity'] = '2099-01-01';
             //更新操作步骤
             $params['status'] = 1;
             $params['org_id'] = $orgId;
