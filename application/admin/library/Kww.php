@@ -366,7 +366,7 @@ class Kww
         $resign = $hrServ->table('HR_Resign')
             ->where('IDCard',$param['idCard'])
             ->field('Emp_ID')
-            ->order('ID desc')
+            ->order('RegDate', 'desc')
             ->find();var_dump($resign);exit();
         if ($resign) {
             $data['data']['empNum'] = $resign['Emp_ID'];
