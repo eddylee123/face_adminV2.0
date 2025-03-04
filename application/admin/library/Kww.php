@@ -362,11 +362,9 @@ class Kww
     public static function getBaseInfo($param)
     {
         $data = [];
-        $hrServ = Db::connect('hr_kwwsys');
-        $resign = $hrServ->table('HR_Resign')
+        $resign = Db::connect('hr_kwwsys')->table('HR_Resign')
             ->where('IDCard',$param['idCard'])
             ->field('Emp_ID')
-            ->order('RegDate', 'desc')
             ->find();
         if ($resign) {
             $data['data']['empNum'] = $resign['Emp_ID'];
