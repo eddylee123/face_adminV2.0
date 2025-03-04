@@ -364,10 +364,10 @@ class Kww
         $data = [];
         $hrServ = Db::connect('hr_kwwsys');
         $resign = $hrServ->table('HR_Resign')
-            ->where('IDCard',$param['id_card'])
+            ->where('IDCard',$param['idCard'])
             ->field('Emp_ID')
             ->order('ID desc')
-            ->find();
+            ->find();var_dump($resign);exit();
         if ($resign) {
             $data['data']['empNum'] = $resign['Emp_ID'];
         }
