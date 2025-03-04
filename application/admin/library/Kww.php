@@ -367,7 +367,7 @@ class Kww
             ->where('IDCard',$param['idCard'])
             ->field('Emp_ID')
             ->order('RegDate', 'desc')
-            ->find();var_dump($resign);exit();
+            ->find();
         if ($resign) {
             $data['data']['empNum'] = $resign['Emp_ID'];
         }
