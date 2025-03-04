@@ -319,6 +319,15 @@ return [
         'password'     =>   'Auto@123456',
         'hostport'    =>   '10212 ',
     ],
+    //万达hr系统中心库
+    'hr_kwwsys' => [
+        'type'    =>   'sqlsrv',
+        'hostname'    =>   '172.30.50.2',
+        'database'    =>   'Kwwsys',
+        'username'    =>   'kwwhr',
+        'password'     =>   'Auto@123456',
+        'hostport'    =>   '33891 ',
+    ],
     'redis_master' => [
         'hostname' => Env::get('redis.hostname', '10.254.30.16'),
         'hostport' => Env::get('redis.hostport', '6379'),

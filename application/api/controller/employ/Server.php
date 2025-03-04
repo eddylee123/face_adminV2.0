@@ -13,9 +13,16 @@ class Server
     {
         $this->employ = new Employee();
     }
+
+    /**
+     * 再入职补全     * @return \think\response\Json
+     * DateTime: 2025/3/4 13:17
+     */
     public function putEntry()
     {
-        $list = $this->employ->where('status','!=', 4)->select();
+        $list = $this->employ
+//            ->where('status','!=', 4)
+            ->select();
 
         $params = [];
         foreach ($list as $key => $value) {

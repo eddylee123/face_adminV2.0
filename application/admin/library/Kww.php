@@ -7,6 +7,7 @@ namespace app\admin\library;
 use app\cache\BaseCache;
 use fast\Http;
 use think\Cookie;
+use think\Db;
 use think\Env;
 use think\Request;
 use traits\controller\Jump;
@@ -260,7 +261,7 @@ class Kww
     {
         $header = self::header();
         if (Env::get('app.master')) {
-            $url = "​https://jkqglpt.kwwict.com:18003/api/api/w/dispatch";
+            $url = "https://jkqglpt.kwwict.com:18003/api/api/w/dispatch";
         } else {
             $url = self::kww() . "/api/w/dispatch";
         }
@@ -337,24 +338,38 @@ class Kww
      * @return array|mixed
      * DateTime: 2024/12/31 16:25
      */
+//    public static function getBaseInfo($param)
+//    {
+//        $url = self::baseUrl2."/employee/info/get";
+//        $body = [
+//            "service" => "employee.info.get",
+//            "version" => "1.0.0",
+//            "data" => json_encode($param)
+//        ];
+//        $rs = curl_request($url, 'POST', $body);
+//
+//        $data = [];
+//        if ($rs) {
+//            $data = json_decode($rs, true);
+//            if (isset($data['data']))  {
+//                $data['data'] = json_decode($data['data'], true);
+//            }
+//        }
+//
+//        return $data;
+//    }
+
     public static function getBaseInfo($param)
     {
-        $url = self::baseUrl2."/employee/info/get";
-        $body = [
-            "service" => "employee.info.get",
-            "version" => "1.0.0",
-            "data" => json_encode($param)
-        ];
-        $rs = curl_request($url, 'POST', $body);
-
         $data = [];
-        if ($rs) {
-            $data = json_decode($rs, true);
-            if (isset($data['data']))  {
-                $data['data'] = json_decode($data['data'], true);
-            }
+        $hrServ = Db::connect('hr_kwwsys');
+        $resign = $hrServ->table('HR_Resign')
+            ->where('IDCard',$param['id_card'])
+            ->field('Emp_ID')
+            ->find();
+        if ($resign) {
+            $data['data']['empNum'] = $resign['Emp_ID'];
         }
-
         return $data;
     }
 }
