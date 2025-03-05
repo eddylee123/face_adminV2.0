@@ -385,7 +385,7 @@ class InviteService extends BaseService
             $result = $row->allowField(true)->save($params);
             if ($result !== false) {
                 //旧系统同步员工数据
-                $rs1 = $this->addOldEmp($emp2);
+//                $rs1 = $this->addOldEmp($emp2);
                 //住宿通知
 //                if ($empInfo['transport'] == '住宿') {
 //                    $rs2 = $this->addCheckin($params, $empInfo['org_id']);
