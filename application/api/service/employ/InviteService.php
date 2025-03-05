@@ -446,6 +446,7 @@ class InviteService extends BaseService
                     $v['urgency_relation'],
                     $v['shoe'],
                     $v['marry'],
+                    $v['id_date'],
                     $v['id_validity'],
                     $v['education'],
                     $v['emp_source'],
@@ -464,7 +465,7 @@ class InviteService extends BaseService
                 ];
             }
             //上传excel
-            $header = ['工号','姓名','性别','身份证号码','身份证住址','年龄','电话','民族','紧急联系人','紧急联系人电话','与本人关系','鞋码','婚否','身份证有效期',
+            $header = ['工号','姓名','性别','身份证号码','身份证住址','年龄','电话','民族','紧急联系人','紧急联系人电话','与本人关系','鞋码','婚否','身份证开始日期','身份证有效期',
                 '学历','员工类型','体检结果','临时工号','意向岗位','口味王工作经验','劳务公司','健康证日期','健康证结束日期','是否退伍','招聘渠道','介绍人/单位','介绍人工号','介绍人关系'];
             return CommonService::instance()->putExcel($header, $data, '招聘人员');
         }
