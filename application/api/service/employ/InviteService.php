@@ -156,6 +156,9 @@ class InviteService extends BaseService
                 app_exception('数据不存在');
             }
             $params['is_new'] = 0;
+            //长期身份证设置失效日期
+            strpos($params['id_validity'], '长期') !== false
+            && $params['id_validity'] = '2099-01-01';
 
             $result = $row->save($params);
             if ($result === false) {
