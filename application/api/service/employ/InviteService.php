@@ -331,6 +331,9 @@ class InviteService extends BaseService
                 $params['org_id'] = $orgId;
             }
             $params['status'] = 1;
+            //长期身份证设置失效日期
+            strpos($params['id_validity'], '长期') !== false
+            && $params['id_validity'] = '2099-01-01';
 
             $result = $row->allowField(true)->save($params);
             if ($result !== false) {
