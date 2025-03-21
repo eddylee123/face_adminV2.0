@@ -845,7 +845,7 @@ function str_trim($str, $char = ',')
 
 function get_age($birthday)
 {
-    if (strpos('-', $birthday) === false) {
+    if (strpos($birthday,'-') === false) {
         $year = substr($birthday, 0, 4);
         $month = substr($birthday, 4, 2);
         $day = substr($birthday, 6, 2);
