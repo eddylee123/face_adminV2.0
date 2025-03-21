@@ -27,4 +27,19 @@ class NormalService extends BaseService
         return ['msg'=>'操作成功'];
     }
 
+    public function saveInfo(string $empNo)
+    {
+        $emp = $this->empModel->where('emp_id',$empNo)->find();
+        if (empty($emp)) {
+            return ['msg'=>'处理成功'];
+        }
+
+        $rs = $emp->save(['status'=>4]);
+
+        if ($rs === false) {
+            app_exception('操作失败');
+        }
+
+        return ['msg'=>'操作成功'];
+    }
 }

@@ -16,6 +16,11 @@ class Normal extends BaseController
         $this->empValid = new EmpValidate();
         $this->normalSer = new NormalService();
     }
+
+    /**
+     * @name: 离职处理
+     * DateTime: 2025/3/27 14:14
+     */
     public function leave()
     {
         $param = $this->Data;
@@ -23,6 +28,22 @@ class Normal extends BaseController
             app_exception('工号不能为空');
         }
         $rs = $this->normalSer->leaveHandle($param['EMP_NO']);
+
+        app_response(200, $rs);
+    }
+
+
+    /**
+     * @name: 保存信息
+     * DateTime: 2025/3/27 14:14
+     */
+    public function saveInfo()
+    {
+        $param = $this->Data;
+        if (empty($param['EMP_NO'])) {
+            app_exception('工号不能为空');
+        }
+        $rs = $this->normalSer->saveInfo($param['EMP_NO']);
 
         app_response(200, $rs);
     }
