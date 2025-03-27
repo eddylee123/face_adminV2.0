@@ -31,7 +31,10 @@ class NormalService extends BaseService
     {
         $emp = $this->empModel->where('emp_id',$empNo)->find();
         if (empty($emp)) {
-            return ['msg'=>'处理成功'];
+            app_exception('报名信息不存在');
+        }
+        if ($emp['status'] != 31) {
+            app_exception('分配状态异常');
         }
 
         $rs = $emp->save(['status'=>4]);
