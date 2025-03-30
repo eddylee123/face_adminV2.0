@@ -77,7 +77,7 @@ class ExamService extends BaseService
             app_exception('员工信息异常');
         }
         //状态判断
-        if (!in_array($emp_info['status'], [2,21,4])) {
+        if (!in_array($emp_info['status'], [2,21,31,4])) {
             if ($emp_info['status'] < 2) {
                 app_exception('请录入人脸后操作，谢谢配合');
             } else {
@@ -196,7 +196,7 @@ class ExamService extends BaseService
 
             $emp_info = $this->empModel
                 ->where(['id_card' => $data['id_card']])
-                ->whereIn('status', [1,2,21,4])
+                ->whereIn('status', [1,2,21,31,4])
                 ->field('emp_id_2,status')
                 ->order('id','desc')
                 ->find();
