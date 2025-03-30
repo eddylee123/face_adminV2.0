@@ -378,7 +378,7 @@ class InviteService extends BaseService
             }
             //获取工号
             $params['emp_id'] = $empData['data'];
-            $params['status'] = 4;
+            $params['status'] = 31;
             $params['kq_date'] = date('Y-m-d');
 
             $emp2 = $row['emp_id_2'];
