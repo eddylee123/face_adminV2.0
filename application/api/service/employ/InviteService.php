@@ -149,7 +149,7 @@ class InviteService extends BaseService
     public function empEdit(string $emp2, array $params)
     {
         try {
-            $row = $this->empModel->where(['emp_id_2'=>$emp2])->find();
+            $row = $this->empModel->where(['id_card'=>$params['id_card']])->find();
             if (!$row){
                 app_exception('数据不存在');
             }
