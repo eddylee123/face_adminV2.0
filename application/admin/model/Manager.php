@@ -2,28 +2,11 @@
 
 namespace app\admin\model;
 
-use app\admin\library\DormMq;
 use app\admin\library\Kww;
-use think\Model;
 
 
-class Manager extends Model
+class Manager
 {
-    // 表名
-//    protected $name = 'wage_inout';
-//
-//    // 自动写入时间戳字段
-//    protected $autoWriteTimestamp = false;
-//
-//    // 定义时间戳字段名
-//    protected $createTime = false;
-//    protected $updateTime = false;
-//    protected $deleteTime = false;
-//
-//    // 追加属性
-//    protected $append = [
-//
-//    ];
 
     public $fieldMap = [
         'name' => '',
@@ -79,11 +62,12 @@ class Manager extends Model
     /**
      * 新增正式工
      * @param $info
+     * @param array $exam
      * @param bool $api
-     * @return bool
-     * DateTime: 2024-06-04 15:32
+     * @return array|bool|mixed
+     * DateTime: 2025/4/8 17:06
      */
-    public function initInsert($info, $api=false)
+    public function initInsert($info, array $exam=array(), bool $api=false)
     {
 
         $base = [
@@ -117,15 +101,17 @@ class Manager extends Model
             'Academy' => '',
             'Political' => $info['stand'],
             'UrgencyMan' => $info['urgency_man'],
-            'UrgencyTEL' => $info['urgency_tel'],
+            'urgencyPhone' => $info['urgency_tel'],
             'UrgencyRelation' => $info['urgency_relation'],
             'PayMode' => '',
             'AttenceMode' => '',
+            'startTimeLD' => $info['contract_date'],
             'EndTimeLD' => $info['contract_validate'],
-            'EndTimeJKZ' => '',
+            'startTimeJKZ' => $exam['cert_date'] ?? '',
+            'endTimeJKZ' => $exam['cert_validity'] ?? '',
             'TryDate' => '',
             'KQDate' => '',
-            'KindFund' => '',
+            'charityFund' => '',
             'IsTry' => '',
             'Email' => '',
             'position' => '',
@@ -136,6 +122,7 @@ class Manager extends Model
             'introducerUser' => $info['intro_name'],
             'introducerdept' => '',
             'introducerRemark' => '',
+            'marriageStatus' => $this->getMarry($info['marry']),
             'workExperience' => $info['work_exp'],
         ];
 

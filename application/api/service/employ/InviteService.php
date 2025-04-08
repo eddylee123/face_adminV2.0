@@ -370,9 +370,10 @@ class InviteService extends BaseService
             }
 
             $empInfo = $this->empModel->get($row['id']);
+            $examInfo = $this->examModel->where(['emp_id_2'=>$row['emp_id_2']])->order('id desc')->find();
 
             //初始化正式工
-            $empData = (new Manager())->initInsert($empInfo, true);
+            $empData = (new Manager())->initInsert($empInfo, $examInfo, true);
             if (empty($empData['data'])) {
                 app_exception($empData['errorMessage']);
             }
