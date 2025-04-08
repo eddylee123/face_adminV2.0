@@ -5,6 +5,7 @@ namespace app\api\service\employ;
 
 
 use app\admin\library\Hro;
+use app\admin\library\Kww;
 use app\admin\model\EmpExam;
 use app\admin\model\EmpFile;
 use app\admin\model\EmpImg;
@@ -60,7 +61,7 @@ class InviteService extends BaseService
         if (!empty($param['emp_id_2'])) {
             $object->where('emp_id_2','like', '%'.$param['emp_id_2'].'%');
         }
-        if (!empty($param['status'])) {
+        if (isset($param['status']) && is_numeric($param['status'])) {
             $object->where('status', $param['status']);
         }
         if (!empty($param['emp_name'])) {
@@ -118,11 +119,16 @@ class InviteService extends BaseService
             if ($exist) {
                 app_exception('员工信息已存在，请勿重复注册');
             }
-            //旧数据比对
-            $rs = Hro::checkEmpStatus($params['id_card'], $params['id_date'], $params['id_validity']);
-            if (!in_array($rs['code'], [100, 200])) {
-                app_exception($rs['msg']);
+            //黑名单查询
+            $blackData = Kww::blacklist(['no'=>$params['id_card']]);
+            if ($blackData['total'] > 0) {
+                app_exception('黑名单用户，暂无法报名');
             }
+            //旧数据比对
+//            $rs = Hro::checkEmpStatus($params['id_card'], $params['id_date'], $params['id_validity']);
+//            if (!in_array($rs['code'], [100, 200])) {
+//                app_exception($rs['msg']);
+//            }
             //生成临时工号
             $params['emp_id_2'] = $this->empModel->getTempId($orgId);
             //长期身份证设置失效日期
@@ -130,12 +136,8 @@ class InviteService extends BaseService
             //更新操作步骤
             $params['status'] = 1;
             $params['org_id'] = $orgId;
-            //生日
-            if (strpos('-', $params['birthday']) === false) {
-                $params['birthday'] = date('Y-m-d', strtotime($params['birthday']));
-            }
-            unset($params['intro_source']);
-            $result = $this->empModel->allowField(true)->insert($params);
+
+            $result = $this->empModel->insert($params);
             if ($result === false) {
                 app_exception('操作失败，请稍后再试');
             }
@@ -151,11 +153,18 @@ class InviteService extends BaseService
         try {
             $row = $this->empModel->where(['id_card'=>$params['id_card']])->find();
             if (!$row){
-                app_exception('报名信息不存在');
+                app_exception('数据不存在');
+            }
+            if ($row['status'] == 0) {
+                //黑名单查询
+                $blackData = Kww::blacklist(['no'=>$row['id_card']]);
+                if ($blackData['total'] > 0) {
+                    app_exception('黑名单用户，暂无法报名');
+                }
             }
             $params['is_new'] = 0;
 
-            $result = $row->allowField(true)->save($params);
+            $result = $row->save($params);
             if ($result === false) {
                 app_exception('操作失败，请稍后再试');
             }
@@ -230,7 +239,7 @@ class InviteService extends BaseService
     {
         //基础信息
         if (!$empInfo){
-            app_exception('报名信息不存在');
+            app_exception('数据不存在');
         }
 
         //人脸信息
@@ -259,13 +268,13 @@ class InviteService extends BaseService
             'kq_list' => [],
             'cs_list' => [],
         ];
-//        $roleConf = ConfigService::instance()->levelList($orgId);
-//        if ($empInfo['kq_level'] > 0) {
-//            $role['kq_list'] = split_param($empInfo['kq_level'], $roleConf['kq_list']);
-//        }
-//        if ($empInfo['cs_level'] > 0) {
-//            $role['cs_list'] = split_param($empInfo['cs_level'], $roleConf['cs_list']);
-//        }
+        $roleConf = ConfigService::instance()->levelList($orgId);
+        if ($empInfo['kq_level'] > 0) {
+            $role['kq_list'] = split_param($empInfo['kq_level'], $roleConf['kq_list']);
+        }
+        if ($empInfo['cs_level'] > 0) {
+            $role['cs_list'] = split_param($empInfo['cs_level'], $roleConf['cs_list']);
+        }
 
         //部门编码
         $deptList = $this->empModel->getDept($orgId);
@@ -287,7 +296,7 @@ class InviteService extends BaseService
         $emp2 = $params['emp_id_2'];
         $row = $this->empModel->where(['emp_id_2'=>$emp2])->find();
         if (!$row) {
-            app_exception('报名信息不存在');
+            app_exception('数据不存在');
         }
 
         $data = [
@@ -317,8 +326,13 @@ class InviteService extends BaseService
                 ->field('status,org_id,emp_source,emp_name')
                 ->where(['id_card'=>$idCard,'status'=>0])
                 ->find();
-            if (!$row) {
-                app_exception('暂无待确认基础资料，请核对后再试');
+            if (empty($row)) {
+                app_exception('该身份证号暂无报名信息，请核对后再试');
+            }
+            //黑名单查询
+            $blackData = Kww::blacklist(['no'=>$idCard]);
+            if ($blackData['total'] > 0) {
+                app_exception('黑名单用户，暂无法报名');
             }
             if (empty($row['come_date'])) $row['come_date'] = date('Y-m-d');
             if (!empty($orgId)) {
@@ -350,33 +364,33 @@ class InviteService extends BaseService
             if (!$row) {
                 app_exception('员工未报名');
             }
-            if (!in_array($row['status'], [2,3])){
+            if (!in_array($row['status'], [3])){
                 $errMsg = ErrConstant::reportMsg;
                 app_exception($errMsg[$row['status']] ?? '员工状态异常,请联系管理员');
             }
 
             $empInfo = $this->empModel->get($row['id']);
+            $examInfo = $this->examModel->where(['emp_id_2'=>$row['emp_id_2']])->order('id desc')->find();
 
             //初始化正式工
-            $empData = (new Manager())->initInsert($empInfo, true);
+            $empData = (new Manager())->initInsert($empInfo, $examInfo, true);
             if (empty($empData['data'])) {
                 app_exception($empData['errorMessage']);
             }
             //获取工号
             $params['emp_id'] = $empData['data'];
-            //开启所有权限
-//            $roleConf = ConfigService::instance()->levelList($row['org_id']);
-//            $params['cs_level'] = array_sum(array_keys($roleConf['cs_list']));
-//            $params['kq_level'] = array_sum(array_keys($roleConf['kq_list']));
-//            $params['is_new'] = 0;
-            $params['status'] = 4;
+            $params['status'] = 31;
             $params['kq_date'] = date('Y-m-d');
 
             $emp2 = $row['emp_id_2'];
             $result = $row->allowField(true)->save($params);
             if ($result !== false) {
                 //旧系统同步员工数据
-                $rs1 = $this->addOldEmp($emp2);
+//                $rs1 = $this->addOldEmp($emp2);
+                //住宿通知
+//                if ($empInfo['transport'] == '住宿') {
+//                    $rs2 = $this->addCheckin($params, $empInfo['org_id']);
+//                }
                 return $idCard;
             } else {
                 app_exception($row->getError());
@@ -405,6 +419,8 @@ class InviteService extends BaseService
             $exam = Db::query($query1);
             $examArr = array_group_by($exam, 'emp_id_2');
 
+            $introSource = $this->empModel->introSource();
+
             $data = [];
             foreach ($list as $v) {
                 $exam = '不合格';
@@ -431,24 +447,27 @@ class InviteService extends BaseService
                     $v['urgency_relation'],
                     $v['shoe'],
                     $v['marry'],
+                    $v['id_date'],
                     $v['id_validity'],
                     $v['education'],
                     $v['emp_source'],
                     $exam,
                     $v['emp_id_2'],
                     $v['position'],
-                    $v['intro_name'],
-                    $v['intro_emp_id'],
                     $v['remark'],
                     $v['serv_company'],
                     $cert_date,
                     $cert_validity,
-                    $armyList[$v['army']]
+                    $armyList[$v['army']] ?? '',
+                    $introSource[$v['intro_source']] ?? '',
+                    $v['intro_name'],
+                    $v['intro_emp_id'],
+                    $v['intro_rel']
                 ];
             }
             //上传excel
-            $header = ['工号','姓名','性别','身份证号码','身份证住址','年龄','电话','民族','紧急联系人','紧急联系人电话','与本人关系','鞋码','婚否','身份证有效期',
-                '学历','员工类型','体检结果','临时工号','意向岗位','介绍人','介绍人工号','口味王工作经验','劳务公司','健康证日期','健康证结束日期','是否退伍'];
+            $header = ['工号','姓名','性别','身份证号码','身份证住址','年龄','电话','民族','紧急联系人','紧急联系人电话','与本人关系','鞋码','婚否','身份证开始日期','身份证有效期',
+                '学历','员工类型','体检结果','临时工号','意向岗位','口味王工作经验','劳务公司','健康证日期','健康证结束日期','是否退伍','招聘渠道','介绍人/单位','介绍人工号','介绍人关系'];
             return CommonService::instance()->putExcel($header, $data, '招聘人员');
         }
     }
@@ -475,9 +494,6 @@ class InviteService extends BaseService
         unset($empNew['sex_text']);
         unset($empNew['emp_source_text']);
         unset($empNew['marry_text']);
-        unset($empNew['edu_exp']);
-        unset($empNew['work_exp']);
-        unset($empNew['family_member']);
         $empNew = array_filter($empNew, function ($it) {
             return !empty($it);
         });
