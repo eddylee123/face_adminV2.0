@@ -62,12 +62,12 @@ class Manager
     /**
      * 新增正式工
      * @param $info
-     * @param array $exam
+     * @param $exam
      * @param bool $api
      * @return array|bool|mixed
      * DateTime: 2025/4/8 17:06
      */
-    public function initInsert($info, array $exam=array(), bool $api=false)
+    public function initInsert($info, $exam=array(), bool $api=false)
     {
 
         $base = [
