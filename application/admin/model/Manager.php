@@ -3,10 +3,9 @@
 namespace app\admin\model;
 
 use app\admin\library\Kww;
-use think\Model;
 
 
-class Manager extends Model
+class Manager
 {
 
     public $fieldMap = [
@@ -37,17 +36,15 @@ class Manager extends Model
         'Academy' => '院校',
         'Political' => '政治面貌',
         'UrgencyMan' => '紧急联系人',
-        'urgencyPhone' => '紧急联系电话',
+        'UrgencyTEL' => '紧急联系电话',
         'UrgencyRelation' => '紧急联系关系',
         'PayMode' => '计薪方式',
         'AttenceMode' => '班别',
-        'startTimeLD' => '合同开始日期',
-        'endTimeLD' => '合同终止日期',
-        'startTimeJKZ' => '健康证办理日',
-        'endTimeJKZ' => '健康证到期日',
+        'EndTimeLD' => '合同结束日期',
+        'EndTimeJKZ' => '健康证结束日期',
         'TryDate' => '转正日期',
         'KQDate' => '考勤日期',
-        'charityFund' => '爱心基金标准',
+        'KindFund' => '爱心基金标准',
         'IsTry' => '工种',
         'Email' => '邮箱',
         'position' => '',
@@ -65,12 +62,12 @@ class Manager extends Model
     /**
      * 新增正式工
      * @param $info
-     * @param $exam
+     * @param array $exam
      * @param bool $api
      * @return array|bool|mixed
-     * DateTime: 2025/7/14 15:15
+     * DateTime: 2025/4/8 17:06
      */
-    public function initInsert($info, $exam=array(), bool $api=false)
+    public function initInsert($info, array $exam=array(), bool $api=false)
     {
 
         $base = [
@@ -86,7 +83,8 @@ class Manager extends Model
             'marriageStatus' => $this->getMarry($info['marry']),
             'orgId' => $info['org_id'],
             'deptId' => $info['dept_id'],
-            'status' => 'FORMAL',
+//            'status' => 'FORMAL',
+            'status' => 'ON_TRIAL', //报道后为试用期
             'empType' => $info['emp_source'] == '合同工' ? '正式工' : $info['emp_source'],
             'storage' => true,
             'seqId' => 1,
@@ -108,7 +106,7 @@ class Manager extends Model
             'PayMode' => '',
             'AttenceMode' => '',
             'startTimeLD' => $info['contract_date'],
-            'endTimeLD' => $info['contract_validate'],
+            'EndTimeLD' => $info['contract_validate'],
             'startTimeJKZ' => $exam['cert_date'] ?? '',
             'endTimeJKZ' => $exam['cert_validity'] ?? '',
             'TryDate' => '',
