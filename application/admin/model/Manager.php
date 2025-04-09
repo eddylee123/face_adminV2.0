@@ -108,7 +108,7 @@ class Manager
             'PayMode' => '',
             'AttenceMode' => '',
             'startTimeLD' => $info['contract_date'],
-            'EndTimeLD' => $info['contract_validate'],
+            'endTimeLD' => $info['contract_validate'],
             'startTimeJKZ' => $exam['cert_date'] ?? '',
             'endTimeJKZ' => $exam['cert_validity'] ?? '',
             'TryDate' => '',
