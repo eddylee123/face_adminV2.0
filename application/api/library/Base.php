@@ -11,7 +11,7 @@ class Base
     public static function toCheckin(array $param, string $orgId)
     {
         if (Env::get('app.master')) {
-            $url = "http://10.249.0.13:8810/external/normal/toCheckin";
+            $url = "http://10.245.0.23:8810/external/normal/toCheckin";
         } else {
             $url = "http://10.254.30.36:8810/external/normal/toCheckin";
         }

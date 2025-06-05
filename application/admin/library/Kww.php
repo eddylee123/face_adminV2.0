@@ -69,7 +69,7 @@ class Kww
     public static function login()
     {
         if (Env::get('app.master')) {
-            $url = "http://10.249.0.11:8090/noauth/login";
+            $url = "http://10.245.0.21:8090/noauth/login";
         } else {
             $url = self::kww()."/api/noauth/login";
         }
@@ -96,7 +96,7 @@ class Kww
         Cookie::forever(BaseCache::kww_token, $tokenId);
 
         if (Env::get('app.master')) {
-            $url = "http://10.249.0.11:8090/w/dispatch";
+            $url = "http://10.245.0.21:8090/w/dispatch";
         } else {
             $url = self::kww() . "/api/w/dispatch";
         }
@@ -133,7 +133,7 @@ class Kww
         $goStr = urlencode(self::kww()."/".$go);
         $urlPar = urlencode(self::kww()."/api");
         if (Env::get('app.master')) {
-            $url = "http://10.249.0.11:8090/logout?go=$goStr&url=$urlPar";
+            $url = "http://10.245.0.21:8090/logout?go=$goStr&url=$urlPar";
         } else {
             $url = self::kww()."/api/logout?go=$goStr&url=$urlPar";
         }
@@ -154,7 +154,7 @@ class Kww
     {
         $header = self::header();
         if (Env::get('app.master')) {
-            $url = "http://10.249.0.11:8090/m/buckets/app/{$appId}/objects";
+            $url = "http://10.245.0.21:8090/m/buckets/app/{$appId}/objects";
         } else {
             $url = self::kww()."/api/m/buckets/app/{$appId}/objects";
         }
@@ -188,7 +188,7 @@ class Kww
     {
         $header = self::header();
         if (Env::get('app.master')) {
-            $url = "http://10.249.0.11:8090/w/dispatch";
+            $url = "http://10.245.0.21:8090/w/dispatch";
         } else {
             $url = self::kww() . "/api/w/dispatch";
         }
@@ -231,7 +231,7 @@ class Kww
     {
         $header = self::header();
         if (Env::get('app.master')) {
-            $url = "http://10.249.0.11:8090/w/dispatch";
+            $url = "http://10.245.0.21:8090/w/dispatch";
         } else {
             $url = "http://220.168.154.86:18801/api/w/dispatch";
         }
@@ -265,7 +265,7 @@ class Kww
     {
         $header = self::header();
         if (Env::get('app.master')) {
-            $url = "http://10.249.0.11:8090/w/dispatch";
+            $url = "http://10.245.0.21:8090/w/dispatch";
         } else {
             $url = "http://220.168.154.86:18801/api/w/dispatch";
         }
@@ -301,7 +301,7 @@ class Kww
     {
         $header = self::header();
         if (Env::get('app.master')) {
-            $url = "http://10.249.0.11:8090/w/dispatch";
+            $url = "http://10.245.0.21:8090/w/dispatch";
         } else {
             $url = "http://220.168.154.86:18801/api/w/dispatch";
         }
@@ -332,7 +332,7 @@ class Kww
     {
         $header = self::header();
         if (Env::get('app.master')) {
-            $url = "http://10.249.0.11:8090/w/dispatch";
+            $url = "http://10.245.0.21:8090/w/dispatch";
         } else {
             $url = self::kww() . "/api/w/dispatch";
         }
@@ -365,7 +365,7 @@ class Kww
      */
     public static function getTmpNo($orgId)
     {
-        $url = "http://10.249.0.11:9090/emp/tmpNo?baseNo=$orgId";
+        $url = "http://10.245.0.21:9090/emp/tmpNo?baseNo=$orgId";
         $rs = Http::get($url);
 
         $tmpNo = '';
@@ -387,7 +387,7 @@ class Kww
      */
     public static function saveGetId($param)
     {
-        $url = "http://10.249.0.12:9092/employee/info/save";
+        $url = "http://10.245.0.22:9092/employee/info/save";
         $body = [
             "service" => "employee.info.save",
             "version" => "1.0.0",
@@ -410,7 +410,7 @@ class Kww
      * DateTime: 2024/12/23 16:42
      */public static function blacklist($param)
     {
-        $url = "http://10.249.0.12:9092/employee/blacklist/page";
+        $url = "http://10.245.0.22:9092/employee/blacklist/page";
         $body = [
             "service" => "employee.blacklist.page",
             "version" => "1.0.0",
