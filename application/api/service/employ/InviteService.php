@@ -160,7 +160,13 @@ class InviteService extends BaseService
             //长期身份证设置失效日期
             strpos($params['id_validity'], '长期') !== false
             && $params['id_validity'] = '2099-01-01';
-
+            if (empty($row['entry_data'])) {
+                //再入职查询
+                $entryData = Kww::getBaseInfo(['idCard'=>$row['id_card']]);
+                if (!empty($entryData['data'])) {
+                    $params['entry_data'] = $entryData['data']['empNum'] ?? '';
+                }
+            }
 
             $result = $row->save($params);
             if ($result === false) {
