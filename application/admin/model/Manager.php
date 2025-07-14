@@ -108,7 +108,7 @@ class Manager
             'PayMode' => '',
             'AttenceMode' => '',
             'startTimeLD' => $info['contract_date'],
-            'EndTimeLD' => $info['contract_validate'],
+            'endTimeLD' => $info['contract_validate'],
             'startTimeJKZ' => $exam['cert_date'] ?? '',
             'endTimeJKZ' => $exam['cert_validity'] ?? '',
             'TryDate' => '',
@@ -128,7 +128,6 @@ class Manager
         ];
 
         $base['other'] = $this->postOtherField($other);
-
         if ($api) {
             //接口内网新增
             $base['orgId'] = Kww::orgMap[$info['org_id']] ?? '5';
