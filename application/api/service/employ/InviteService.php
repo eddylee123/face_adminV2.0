@@ -372,8 +372,12 @@ class InviteService extends BaseService
             $empInfo = $this->empModel->get($row['id']);
             $examInfo = $this->examModel->where(['emp_id_2'=>$row['emp_id_2']])->order('id desc')->find();
 
+            //合同日期更新
+            $empInfo['contract_date'] = $params['contract_date'];
+            $empInfo['contract_validate'] = $params['contract_validate'];
             //初始化正式工
             $empData = (new Manager())->initInsert($empInfo, $examInfo, true);
+
             if (empty($empData['data'])) {
                 app_exception($empData['errorMessage']);
             }
@@ -386,11 +390,7 @@ class InviteService extends BaseService
             $result = $row->allowField(true)->save($params);
             if ($result !== false) {
                 //旧系统同步员工数据
-//                $rs1 = $this->addOldEmp($emp2);
-                //住宿通知
-//                if ($empInfo['transport'] == '住宿') {
-//                    $rs2 = $this->addCheckin($params, $empInfo['org_id']);
-//                }
+                $rs1 = $this->addOldEmp($emp2);
                 return $idCard;
             } else {
                 app_exception($row->getError());
