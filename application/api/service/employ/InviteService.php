@@ -400,6 +400,7 @@ class InviteService extends BaseService
             $empInfo['contract_validate'] = $params['contract_validate'];
             //初始化正式工
             $empData = (new Manager())->initInsert($empInfo, $examInfo, true);
+
             if (empty($empData['data'])) {
                 app_exception($empData['errorMessage']);
             }

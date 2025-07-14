@@ -3,9 +3,10 @@
 namespace app\admin\model;
 
 use app\admin\library\Kww;
+use think\Model;
 
 
-class Manager
+class Manager extends Model
 {
 
     public $fieldMap = [
@@ -36,7 +37,7 @@ class Manager
         'Academy' => '院校',
         'Political' => '政治面貌',
         'UrgencyMan' => '紧急联系人',
-        'UrgencyTEL' => '紧急联系电话',
+        'urgencyPhone' => '紧急联系电话',
         'UrgencyRelation' => '紧急联系关系',
         'PayMode' => '计薪方式',
         'AttenceMode' => '班别',
@@ -46,7 +47,7 @@ class Manager
         'endTimeJKZ' => '健康证到期日',
         'TryDate' => '转正日期',
         'KQDate' => '考勤日期',
-        'KindFund' => '爱心基金标准',
+        'charityFund' => '爱心基金标准',
         'IsTry' => '工种',
         'Email' => '邮箱',
         'position' => '',
