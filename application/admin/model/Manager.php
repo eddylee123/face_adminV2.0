@@ -3,9 +3,10 @@
 namespace app\admin\model;
 
 use app\admin\library\Kww;
+use think\Model;
 
 
-class Manager
+class Manager extends Model
 {
 
     public $fieldMap = [
@@ -36,15 +37,17 @@ class Manager
         'Academy' => '院校',
         'Political' => '政治面貌',
         'UrgencyMan' => '紧急联系人',
-        'UrgencyTEL' => '紧急联系电话',
+        'urgencyPhone' => '紧急联系电话',
         'UrgencyRelation' => '紧急联系关系',
         'PayMode' => '计薪方式',
         'AttenceMode' => '班别',
-        'EndTimeLD' => '合同结束日期',
-        'EndTimeJKZ' => '健康证结束日期',
+        'startTimeLD' => '合同开始日期',
+        'endTimeLD' => '合同终止日期',
+        'startTimeJKZ' => '健康证办理日',
+        'endTimeJKZ' => '健康证到期日',
         'TryDate' => '转正日期',
         'KQDate' => '考勤日期',
-        'KindFund' => '爱心基金标准',
+        'charityFund' => '爱心基金标准',
         'IsTry' => '工种',
         'Email' => '邮箱',
         'position' => '',
@@ -62,12 +65,12 @@ class Manager
     /**
      * 新增正式工
      * @param $info
-     * @param array $exam
+     * @param $exam
      * @param bool $api
      * @return array|bool|mixed
-     * DateTime: 2025/4/8 17:06
+     * DateTime: 2025/7/14 15:15
      */
-    public function initInsert($info, array $exam=array(), bool $api=false)
+    public function initInsert($info, $exam=array(), bool $api=false)
     {
 
         $base = [
@@ -106,7 +109,7 @@ class Manager
             'PayMode' => '',
             'AttenceMode' => '',
             'startTimeLD' => $info['contract_date'],
-            'EndTimeLD' => $info['contract_validate'],
+            'endTimeLD' => $info['contract_validate'],
             'startTimeJKZ' => $exam['cert_date'] ?? '',
             'endTimeJKZ' => $exam['cert_validity'] ?? '',
             'TryDate' => '',
