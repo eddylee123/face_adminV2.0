@@ -26,4 +26,5 @@ class NormalService extends BaseService
 
         return ['msg'=>'操作成功'];
     }
+
 }
