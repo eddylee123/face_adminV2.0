@@ -344,7 +344,7 @@ class InviteService extends BaseService
             }
 
             //初始化正式工
-            $empData = (new Manager())->initInsert($this->empModel->get($row['id']), true);
+            $empData = (new Manager())->initInsert($this->empModel->get($row['id']),[], true);
             if (empty($empData['data'])) {
                 app_exception($empData['errorMessage']);
             }
