@@ -410,4 +410,29 @@ class Kww
 
         return $data;
     }
+
+    /**
+     * 黑名单查询
+     * @param $param
+     * @return array|mixed
+     * DateTime: 2024/12/23 16:42
+     */public static function blacklist($param)
+{
+    $url = "http://10.254.30.67:9092/employee/blacklist/page";
+    $body = [
+        "service" => "employee.blacklist.page",
+        "version" => "1.0.0",
+        "data" => json_encode($param)
+    ];
+    $rs = curl_request($url, 'POST', $body);
+    $data = [];
+    if ($rs) {
+        $data = json_decode($rs, true);
+        if (isset($data['data'])) {
+            $data = json_decode($data['data'], true);
+        }
+    }
+
+    return $data;
+}
 }
