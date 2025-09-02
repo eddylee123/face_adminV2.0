@@ -418,7 +418,7 @@ class Kww
      * DateTime: 2024/12/23 16:42
      */public static function blacklist($param)
 {
-    $url = "http://10.254.30.67:9092/employee/blacklist/page";
+    $url = "http://10.101.40.32:9092/employee/blacklist/page";
     $body = [
         "service" => "employee.blacklist.page",
         "version" => "1.0.0",
