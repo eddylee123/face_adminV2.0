@@ -37,7 +37,7 @@ class Manager extends Model
         'Academy' => '院校',
         'Political' => '政治面貌',
         'UrgencyMan' => '紧急联系人',
-        'urgencyPhone' => '紧急联系电话',
+        'urgencyTel' => '紧急联系电话',
         'UrgencyRelation' => '紧急联系关系',
         'PayMode' => '计薪方式',
         'AttenceMode' => '班别',
