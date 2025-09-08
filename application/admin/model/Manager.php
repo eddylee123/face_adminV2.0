@@ -104,7 +104,7 @@ class Manager extends Model
             'Academy' => '',
             'Political' => $info['stand'],
             'UrgencyMan' => $info['urgency_man'],
-            'urgencyPhone' => $info['urgency_tel'],
+            'urgencyTel' => $info['urgency_tel'],
             'UrgencyRelation' => $info['urgency_relation'],
             'PayMode' => '',
             'AttenceMode' => '',
