@@ -301,7 +301,7 @@ class Kww
     {
         $header = self::header();
         if (Env::get('app.master')) {
-            $url = "http://10.249.0.11:8090/w/dispatch";
+            $url = "http://10.101.40.31:8090/w/dispatch";
         } else {
             $url = "http://220.168.154.86:18801/api/w/dispatch";
         }
@@ -322,40 +322,6 @@ class Kww
         return $data;
     }
 
-    /**
-     * 单位列表
-     * @param int $pid
-     * @return array|mixed
-     * DateTime: 2024-02-26 21:54
-     */
-    public static function orgList($pid=0)
-    {
-        $header = self::header();
-        if (Env::get('app.master')) {
-            $url = "http://10.249.0.11:8090/w/dispatch";
-        } else {
-            $url = self::kww() . "/api/w/dispatch";
-        }
-        $body = [
-            "service" => "employee.org.list",
-            "version" => "1.0.0",
-            "data" => [
-                "pid" => $pid
-            ]
-        ];
-
-        $rs = curl_request($url, 'POST', $body, $header);;
-
-        $data = ["total"=>0,"records"=>[]];
-        if ($rs) {
-            $datas = json_decode($rs, true);
-            if (isset($datas['data'])) {
-                $data = json_decode($datas['data'], true);
-            }
-        }
-
-        return $data;
-    }
 
     /**
      * 获取临时工号
@@ -365,7 +331,7 @@ class Kww
      */
     public static function getTmpNo($orgId)
     {
-        $url = "http://10.249.0.11:9090/emp/tmpNo?baseNo=$orgId";
+        $url = "http://10.101.40.31:9090/emp/tmpNo?baseNo=$orgId";
         $rs = Http::get($url);
 
         $tmpNo = '';
@@ -387,7 +353,7 @@ class Kww
      */
     public static function saveGetId($param)
     {
-        $url = "http://10.249.0.12:9092/employee/info/save";
+        $url = "http://10.101.40.32:9092/employee/info/save";
         $body = [
             "service" => "employee.info.save",
             "version" => "1.0.0",
@@ -410,7 +376,7 @@ class Kww
      * DateTime: 2024/12/23 16:42
      */public static function blacklist($param)
     {
-        $url = "http://10.249.0.12:9092/employee/blacklist/page";
+        $url = "http://10.101.40.32:9092/employee/blacklist/page";
         $body = [
             "service" => "employee.blacklist.page",
             "version" => "1.0.0",
