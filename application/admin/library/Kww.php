@@ -14,8 +14,8 @@ use traits\controller\Jump;
 
 class Kww
 {
-//    const kww = "https://kwwhrp.kwwict.com:10213";    //生产
-//    const hrNewApi = "https://10.254.30.36:8801";    //测试
+    const baseUrl1 = "http://10.245.0.10:9090";
+    const baseUrl2 = "http://10.245.0.11:9092";
 
     const marryList = [
         'MARRIED'=>'已婚',
@@ -70,7 +70,7 @@ class Kww
     public static function login()
     {
         if (Env::get('app.master')) {
-            $url = "http://10.254.30.50:8080/noauth/login";
+            $url = self::baseUrl1."/noauth/login";
         } else {
             $url = self::kww()."/api/noauth/login";
         }
@@ -97,7 +97,7 @@ class Kww
         Cookie::forever(BaseCache::kww_token, $tokenId);
 
         if (Env::get('app.master')) {
-            $url = "http://10.254.30.50:8080/w/dispatch";
+            $url = self::baseUrl1."/w/dispatch";
         } else {
             $url = self::kww() . "/api/w/dispatch";
         }
@@ -134,7 +134,7 @@ class Kww
         $goStr = urlencode(self::kww()."/".$go);
         $urlPar = urlencode(self::kww()."/api");
         if (Env::get('app.master')) {
-            $url = "http://10.254.30.50:8080/logout?go=$goStr&url=$urlPar";
+            $url = self::baseUrl1."/logout?go=$goStr&url=$urlPar";
         } else {
             $url = self::kww()."/api/logout?go=$goStr&url=$urlPar";
         }
@@ -155,7 +155,7 @@ class Kww
     {
         $header = self::header();
         if (Env::get('app.master')) {
-            $url = "https://blcglpt.kwwict.com:18013/api/api/m/buckets/app/{$appId}/objects";
+            $url = self::baseUrl1."/api/api/m/buckets/app/{$appId}/objects";
         } else {
             $url = self::kww()."/api/m/buckets/app/{$appId}/objects";
         }
@@ -189,7 +189,7 @@ class Kww
     {
         $header = self::header();
         if (Env::get('app.master')) {
-            $url = "https://blcglpt.kwwict.com:18013/api/w/dispatch";
+            $url = self::baseUrl1."/api/w/dispatch";
         } else {
             $url = self::kww() . "/api/w/dispatch";
         }
@@ -232,7 +232,7 @@ class Kww
     {
         $header = self::header();
         if (Env::get('app.master')) {
-            $url = "https://blcglpt.kwwict.com:18013/api/w/dispatch";
+            $url = self::baseUrl1."/api/w/dispatch";
         } else {
             $url = "http://220.168.154.86:18801/api/w/dispatch";
         }
@@ -266,7 +266,7 @@ class Kww
     {
         $header = self::header();
         if (Env::get('app.master')) {
-            $url = "https://blcglpt.kwwict.com:18013/api/w/dispatch";
+            $url = self::baseUrl1."/api/w/dispatch";
         } else {
             $url = "http://220.168.154.86:18801/api/w/dispatch";
         }
@@ -302,7 +302,7 @@ class Kww
     {
         $header = self::header();
         if (Env::get('app.master')) {
-            $url = "https://blcglpt.kwwict.com:18013/api/w/dispatch";
+            $url = self::baseUrl1."/api/w/dispatch";
         } else {
             $url = "https://kwwhrp.kwwict.com:18801/api/w/dispatch";
         }
@@ -333,7 +333,7 @@ class Kww
     {
         $header = self::header();
         if (Env::get('app.master')) {
-            $url = "https://blcglpt.kwwict.com:18013/api/api/w/dispatch";
+            $url = self::baseUrl1."/api/api/w/dispatch";
         } else {
             $url = self::kww() . "/api/w/dispatch";
         }
@@ -367,7 +367,7 @@ class Kww
     public static function getTmpNo($orgId)
     {
         if (Env::get('app.master')) {
-            $url = "http://10.101.40.31:9090/emp/tmpNo?baseNo=$orgId";
+            $url = self::baseUrl1."/emp/tmpNo?baseNo=$orgId";
         } else {
             $url = "http://10.254.30.36:8099/emp/tmpNo?baseNo=$orgId";
         }
@@ -393,7 +393,7 @@ class Kww
     public static function saveGetId($param)
     {
         if (Env::get('app.master')) {
-            $url = "http://10.101.40.32:9092/employee/info/save";
+            $url = self::baseUrl2."/employee/info/save";
         } else {
             $url = "http://10.254.30.59:8090/employee/info/save";
         }
@@ -419,7 +419,7 @@ class Kww
      * DateTime: 2024/12/23 16:42
      */public static function blacklist($param)
 {
-    $url = "http://10.254.30.67:9092/employee/blacklist/page";
+    $url = self::baseUrl2."/employee/blacklist/page";
     $body = [
         "service" => "employee.blacklist.page",
         "version" => "1.0.0",
