@@ -7,6 +7,7 @@ namespace app\admin\library;
 use app\cache\BaseCache;
 use fast\Http;
 use think\Cookie;
+use think\Db;
 use think\Env;
 use think\Request;
 use traits\controller\Jump;
@@ -435,4 +436,18 @@ class Kww
 
     return $data;
 }
+
+    public static function getBaseInfo($param)
+    {
+        $data = [];
+        $resign = Db::connect('hr_kwwsys')->table('HR_Resign')
+            ->where('IDCard',$param['idCard'])
+            ->field('Emp_ID')
+            ->find();
+        if ($resign) {
+            $data['data']['empNum'] = $resign['Emp_ID'];
+        }
+        return $data;
+    }
+
 }
