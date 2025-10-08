@@ -396,8 +396,8 @@ class InviteService extends BaseService
             $examInfo = $this->examModel->where(['emp_id_2'=>$row['emp_id_2']])->order('id desc')->find();
 
             //合同日期更新
-            $empInfo['contract_date'] = $params['contract_date'];
-            $empInfo['contract_validate'] = $params['contract_validate'];
+//            $empInfo['contract_date'] = $params['contract_date'];
+//            $empInfo['contract_validate'] = $params['contract_validate'];
             //初始化正式工
             $empData = (new Manager())->initInsert($empInfo, $examInfo, true);
 
