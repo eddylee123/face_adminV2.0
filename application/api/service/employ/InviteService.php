@@ -521,7 +521,7 @@ class InviteService extends BaseService
         return true;
     }
 
-    public function importEmp(string $file)
+    public function importEmp(string $file,  string $orgId)
     {
         $filePath = CommonService::instance()->getObject($file);
 
@@ -597,7 +597,8 @@ class InviteService extends BaseService
             $status = 0;
             $emp_id_2 = '';
             $emp_source = '劳务工';
-            $dataArr[] = compact('emp_name','id_card','tel','shoe','status','emp_id_2','emp_source');
+            $org_id = $orgId;
+            $dataArr[] = compact('emp_name','id_card','tel','shoe','status','emp_id_2','emp_source','org_id');
             $success++;
         }
         if (!empty($dataArr)) {

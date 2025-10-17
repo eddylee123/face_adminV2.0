@@ -191,7 +191,7 @@ class Invite extends BaseController
      */
     public function importEmp()
     {
-        $rs = $this->inviteSer->importEmp($this->Data['file']);
+        $rs = $this->inviteSer->importEmp($this->Data['file'], $this->OrgId);
 
         app_response(200, $rs);
     }
