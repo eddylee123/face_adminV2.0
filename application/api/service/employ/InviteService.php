@@ -569,27 +569,41 @@ class InviteService extends BaseService
         }
         $currentSheet = $PHPExcel->getSheet(0);  //读取文件中的第一个工作表
         $allRow = $currentSheet->getHighestRow(); //取得一共有多少行
+//        $highestColumn = $currentSheet->getHighestDataColumn();
+//        $headerRow = $currentSheet->rangeToArray('A' . 1 . ':' . $highestColumn . 1, NULL, TRUE, FALSE);
 
         $time = time();
         $dataArr = $errArr = [];
         for ($currentRow = 2; $currentRow <= $allRow; $currentRow++) {
             $emp_name = trim($currentSheet->getCellByColumnAndRow(1, $currentRow)->getValue());
-            $id_card = trim($currentSheet->getCellByColumnAndRow(2, $currentRow)->getValue());
-            $tel = trim($currentSheet->getCellByColumnAndRow(3, $currentRow)->getValue());
-            $shoe = trim($currentSheet->getCellByColumnAndRow(4, $currentRow)->getValue());
+            $education = trim($currentSheet->getCellByColumnAndRow(2, $currentRow)->getValue());
+            $folk = trim($currentSheet->getCellByColumnAndRow(3, $currentRow)->getValue());
+            $marry = trim($currentSheet->getCellByColumnAndRow(4, $currentRow)->getValue());
+            $id_card = trim($currentSheet->getCellByColumnAndRow(5, $currentRow)->getValue());
+            $tel = trim($currentSheet->getCellByColumnAndRow(6, $currentRow)->getValue());
+            $address = trim($currentSheet->getCellByColumnAndRow(7, $currentRow)->getValue());
+            $urgency_man = trim($currentSheet->getCellByColumnAndRow(8, $currentRow)->getValue());
+            $urgency_relation = trim($currentSheet->getCellByColumnAndRow(9, $currentRow)->getValue());
+            $urgency_tel = trim($currentSheet->getCellByColumnAndRow(10, $currentRow)->getValue());
+            $shoe = trim($currentSheet->getCellByColumnAndRow(11, $currentRow)->getValue());
+            $serv_company = trim($currentSheet->getCellByColumnAndRow(12, $currentRow)->getValue());
             $all++;
 
             if (!is_id_number($id_card)) {
                 continue;
             }
 
+            $rowArr = compact('emp_name', 'education', 'folk', 'marry', 'id_card', 'tel', 'address',
+                'urgency_man', 'urgency_relation', 'urgency_tel', 'shoe', 'serv_company');
+
             //判断去重
             $is = $this->examModel
                 ->where(['id_card'=>$id_card])
                 ->where('status','=',0)
                 ->value('id');
+
             if (!empty($is)) {
-                $errArr = compact('emp_name','id_card','tel','shoe');
+                $errArr[] = $rowArr;
                 $error++;
                 continue;
             }
@@ -598,7 +612,7 @@ class InviteService extends BaseService
             $emp_id_2 = '';
             $emp_source = '劳务工';
             $org_id = $orgId;
-            $dataArr[] = compact('emp_name','id_card','tel','shoe','status','emp_id_2','emp_source','org_id');
+            $dataArr[] = array_merge($rowArr,compact('status','emp_id_2','emp_source','org_id'));
             $success++;
         }
         if (!empty($dataArr)) {
@@ -612,11 +626,11 @@ class InviteService extends BaseService
         unlink($filePath);
 
         //导出失败记录
-        $errData = [];
-        if (!empty($errArr)) {
-            $header = ['姓名','身份证号','手机号','鞋码'];
-            $errData = CommonService::instance()->putExcel($header, $errArr, '导入失败记录');
-        }
+//        $errData = [];
+//        if (!empty($errArr)) {
+//            $header = ['姓名','身份证号','手机号','鞋码'];
+//            $errData = CommonService::instance()->putExcel($header, $errArr, '导入失败记录');
+//        }
 
         $msg = sprintf("本次上传共%d条，成功%d条，失败%d条", $all, $success, $error);
         return array_merge(['msg'=>$msg], $errData);
