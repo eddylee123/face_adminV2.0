@@ -633,7 +633,8 @@ class InviteService extends BaseService
 //        }
 
         $msg = sprintf("本次上传共%d条，成功%d条，失败%d条", $all, $success, $error);
-        return array_merge(['msg'=>$msg], $errData);
+        return array_merge(['msg'=>$msg]/*, $errData*/);
+        return true;
 
     }
 }
