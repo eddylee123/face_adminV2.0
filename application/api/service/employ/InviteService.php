@@ -569,8 +569,9 @@ class InviteService extends BaseService
         }
         $currentSheet = $PHPExcel->getSheet(0);  //读取文件中的第一个工作表
         $allRow = $currentSheet->getHighestRow(); //取得一共有多少行
-//        $highestColumn = $currentSheet->getHighestDataColumn();
-//        $headerRow = $currentSheet->rangeToArray('A' . 1 . ':' . $highestColumn . 1, NULL, TRUE, FALSE);
+        $highestColumn = $currentSheet->getHighestDataColumn();
+        $headerRow = $currentSheet->rangeToArray('A' . 1 . ':' . $highestColumn . 1, NULL, TRUE, FALSE);
+        $header = array_shift($headerRow); // 从结果数组中提取第一行数据作为表头
 
         $time = time();
         $dataArr = $errArr = [];
@@ -626,14 +627,14 @@ class InviteService extends BaseService
         unlink($filePath);
 
         //导出失败记录
-//        $errData = [];
-//        if (!empty($errArr)) {
+        $errData = [];
+        if (!empty($errArr)) {
 //            $header = ['姓名','身份证号','手机号','鞋码'];
-//            $errData = CommonService::instance()->putExcel($header, $errArr, '导入失败记录');
-//        }
+            $errData = CommonService::instance()->putExcel($header, $errArr, '导入失败记录');
+        }
 
         $msg = sprintf("本次上传共%d条，成功%d条，失败%d条", $all, $success, $error);
-        return array_merge(['msg'=>$msg]/*, $errData*/);
+        return array_merge(['msg'=>$msg], $errData);
         return true;
 
     }
