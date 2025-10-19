@@ -596,6 +596,7 @@ class InviteService extends BaseService
             if (!is_id_number($id_card)) {
                 continue;
             }
+            !empty($birthday) && $birthday = format_time($birthday);
 
             $rowArr = compact('emp_name', 'education', 'folk', 'marry', 'id_card', 'tel', 'address',
                 'urgency_man', 'urgency_relation', 'urgency_tel', 'shoe', 'serv_company','birthday', 'age', 'transport');
