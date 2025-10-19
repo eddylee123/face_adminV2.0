@@ -610,7 +610,8 @@ class InviteService extends BaseService
             }
 
             $status = 0;
-            $emp_id_2 = '';
+            //生成临时工号
+            $emp_id_2 = $this->empModel->getTempId($orgId);;
             $emp_source = '劳务工';
             $org_id = $orgId;
             $dataArr[] = array_merge($rowArr,compact('status','emp_id_2','emp_source','org_id'));
