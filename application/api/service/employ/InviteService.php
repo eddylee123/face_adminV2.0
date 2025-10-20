@@ -592,6 +592,7 @@ class InviteService extends BaseService
             $birthday = trim($currentSheet->getCellByColumnAndRow(13, $currentRow)->getValue());
             $age = trim($currentSheet->getCellByColumnAndRow(14, $currentRow)->getValue());
             $transport = trim($currentSheet->getCellByColumnAndRow(15, $currentRow)->getValue());
+            $sex = trim($currentSheet->getCellByColumnAndRow(16, $currentRow)->getValue());
             $all++;
 
             if (!is_id_number($id_card)) {
@@ -600,7 +601,7 @@ class InviteService extends BaseService
             !empty($birthday) && $birthday = format_time($birthday);
 
             $rowArr = compact('emp_name', 'education', 'folk', 'marry', 'id_card', 'tel', 'address',
-                'urgency_man', 'urgency_relation', 'urgency_tel', 'shoe', 'serv_company','birthday', 'age', 'transport');
+                'urgency_man', 'urgency_relation', 'urgency_tel', 'shoe', 'serv_company','birthday', 'age', 'transport', 'sex');
 
             //判断去重
             $is = $this->examModel
