@@ -520,7 +520,7 @@ class InviteService extends BaseService
         return true;
     }
 
-    public function importEmp(string $file)
+    public function importEmp(string $file,  string $orgId)
     {
         $filePath = CommonService::instance()->getObject($file);
 
@@ -568,35 +568,54 @@ class InviteService extends BaseService
         }
         $currentSheet = $PHPExcel->getSheet(0);  //读取文件中的第一个工作表
         $allRow = $currentSheet->getHighestRow(); //取得一共有多少行
+        $highestColumn = $currentSheet->getHighestDataColumn();
+        $headerRow = $currentSheet->rangeToArray('A' . 1 . ':' . $highestColumn . 1, NULL, TRUE, FALSE);
+        $header = array_shift($headerRow); // 从结果数组中提取第一行数据作为表头
 
         $time = time();
         $dataArr = $errArr = [];
         for ($currentRow = 2; $currentRow <= $allRow; $currentRow++) {
             $emp_name = trim($currentSheet->getCellByColumnAndRow(1, $currentRow)->getValue());
-            $id_card = trim($currentSheet->getCellByColumnAndRow(2, $currentRow)->getValue());
-            $tel = trim($currentSheet->getCellByColumnAndRow(3, $currentRow)->getValue());
-            $shoe = trim($currentSheet->getCellByColumnAndRow(4, $currentRow)->getValue());
+            $education = trim($currentSheet->getCellByColumnAndRow(2, $currentRow)->getValue());
+            $marry = trim($currentSheet->getCellByColumnAndRow(3, $currentRow)->getValue());
+            $id_card = trim($currentSheet->getCellByColumnAndRow(4, $currentRow)->getValue());
+            $tel = trim($currentSheet->getCellByColumnAndRow(5, $currentRow)->getValue());
+            $birthday = trim($currentSheet->getCellByColumnAndRow(6, $currentRow)->getValue());
+            $age = trim($currentSheet->getCellByColumnAndRow(7, $currentRow)->getValue());
+            $urgency_man = trim($currentSheet->getCellByColumnAndRow(8, $currentRow)->getValue());
+            $urgency_relation = trim($currentSheet->getCellByColumnAndRow(9, $currentRow)->getValue());
+            $urgency_tel = trim($currentSheet->getCellByColumnAndRow(10, $currentRow)->getValue());
+            $shoe = trim($currentSheet->getCellByColumnAndRow(11, $currentRow)->getValue());
+            $remark = trim($currentSheet->getCellByColumnAndRow(12, $currentRow)->getValue());
+            $transport = trim($currentSheet->getCellByColumnAndRow(13, $currentRow)->getValue());
+
             $all++;
 
             if (!is_id_number($id_card)) {
                 continue;
             }
+            !empty($birthday) && $birthday = format_time($birthday);
 
+            $rowArr = compact('emp_name','education','marry','id_card','tel','birthday','age',
+                'urgency_man','urgency_relation','urgency_tel','shoe','remark','transport');
             //判断去重
             $is = $this->examModel
                 ->where(['id_card'=>$id_card])
                 ->where('status','=',0)
                 ->value('id');
+
             if (!empty($is)) {
-                $errArr = compact('emp_name','id_card','tel','shoe');
+                $errArr[] = $rowArr;
                 $error++;
                 continue;
             }
 
             $status = 0;
-            $emp_id_2 = '';
+            //生成临时工号
+            $emp_id_2 = $this->empModel->getTempId($orgId);;
             $emp_source = '劳务工';
-            $dataArr[] = compact('emp_name','id_card','tel','shoe','status','emp_id_2','emp_source');
+            $org_id = $orgId;
+            $dataArr[] = array_merge($rowArr,compact('status','emp_id_2','emp_source','org_id'));
             $success++;
         }
         if (!empty($dataArr)) {
@@ -612,12 +631,13 @@ class InviteService extends BaseService
         //导出失败记录
         $errData = [];
         if (!empty($errArr)) {
-            $header = ['姓名','身份证号','手机号','鞋码'];
+//            $header = ['姓名','身份证号','手机号','鞋码'];
             $errData = CommonService::instance()->putExcel($header, $errArr, '导入失败记录');
         }
 
         $msg = sprintf("本次上传共%d条，成功%d条，失败%d条", $all, $success, $error);
         return array_merge(['msg'=>$msg], $errData);
+        return true;
 
     }
 }
