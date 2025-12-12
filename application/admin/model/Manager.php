@@ -24,6 +24,7 @@ class Manager
         'status' => '',
         'storage' => true,
         'seqId' => '',
+        'supHeadEmpId' => '直接上级',
         'other' => [
         ],
         'sex' => '性别',
@@ -90,6 +91,7 @@ class Manager
             'empType' => $info['emp_source'] == '合同工' ? '正式工' : $info['emp_source'],
             'storage' => true,
             'seqId' => 1,
+            'supHeadEmpId' => $info['org_id'] == '06' ? 'EA05240506090702998803' : '', //邵阳默认直接上级
         ];
 
         $other = [
